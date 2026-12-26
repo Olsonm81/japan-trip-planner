@@ -58,9 +58,12 @@
  },
  "208": {
   "season": [
-   "04-10",
+   "04-15",
    "11-20"
-  ]
+  ],
+  "fee": 3500,
+  "feeNote": "Includes the shuttle bus back to Kinugawa Onsen Station.",
+  "mayNote": "In season. Boats rest from late November to mid April."
  },
  "203": {
   "season": [
@@ -76,5 +79,63 @@
  },
  "74": {
   "blurb": "A riverside stroll. Roses usually bloom around mid-May and again in autumn."
+ },
+ "5": {
+  "blurb": "Follow the pond path inside Southeast Botanical Gardens and look for early lotus flowers. It is covered by the garden ticket. Allow one hour."
+ },
+ "13": {
+  "cat": "food"
+ },
+ "66": {
+  "cat": "culture"
+ },
+ "21": {
+  "fee": 850,
+  "feeNote": "Listed at ¥850 for adults and ¥550 for junior high age and younger. Last entry 5:30 PM.",
+  "source": "https://www.gltjp.com/en/directory/item/15497/",
+  "sourceLabel": "Visitor listing"
+ },
+ "50": {
+  "mayNote": "Closed for refurbishment since October 1, 2026. The museum says it reopens in mid-April 2027. Check the exact date before you go."
+ },
+ "51": {
+  "blurb": "A big Odaiba mall with hobby and character shops and a roomy food court. The life-size Gundam statue outside was removed in 2026."
+ },
+ "52": {
+  "blurb": "Explore the retro street, now called Odaiba Retro Museum, and its arcade games.",
+  "feeNote": "Free to enter the mall. Check whether the retro street charges entry."
+ },
+ "55": {
+  "fee": 3200,
+  "feeNote": "One listing says ¥3,200, another ¥3,500. Check before you book."
+ },
+ "125": {
+  "fee": 1520,
+  "feeNote": "Return by fast boat, from a visitor site. The slower ferry is about ¥1,340. Bike rental is extra."
+ },
+ "211": {
+  "tip": "It is about 8 to 10°C underground all year. Bring a jacket."
+ },
+ "231": {
+  "blurb": "Bathe together in swimsuits in wine, coffee and green tea pools, with an outdoor bath that looks toward the bay."
+ },
+ "250": {
+  "blurb": "A 1/10 scale model of the battleship Yamato, about 26 metres long, anchors this frank naval history museum, refreshed in 2026."
+ },
+ "262": {
+  "feeNote": "Free to stroll. The canal boat is ¥1,000 for adults and ¥500 for children."
+ },
+ "308": {
+  "feeNote": "¥8,800 for adults and ¥6,600 for ages 6 to 12, plus the ferry. There may be an upper age limit of 65, so ask first."
+ },
+ "309": {
+  "feeNote": "¥13,750 for adults and ¥10,300 for ages 6 to 12, with lunch, plus the ferry. There may be an upper age limit of 65, so ask first."
+ },
+ "311": {
+  "fee": 7700,
+  "feeNote": "A national parks listing for what looks like the same tour says ¥7,700 for adults and ¥5,500 for children. Confirm when you book. The ferry is extra."
+ },
+ "312": {
+  "blurb": "Ninety minutes in a see-through kayak close to shore, on a small island with little traffic. The rest of the day is for the beach and the walk to the bridge."
  }
 }

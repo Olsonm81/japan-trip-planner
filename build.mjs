@@ -32,7 +32,9 @@ for(const s of [...old,...extra]){
     ferryFee:num(m.ferryFee)||undefined,boatLike:m.boatLike||undefined,kayak:m.kayak?{type:['tour','rental','both'].includes(m.kayak.type)?m.kayak.type:'tour',guideRequired:m.kayak.guideRequired!==false,minAge:num(m.kayak.minAge)||undefined}:undefined});
 }
 const stops=[...byId.values()];
-for(const s of stops)for(const k of ['name','blurb','how','tip','mayNote','feeNote'])if(s[k])s[k]=s[k].replace(/\s*\u2014\s*/g,', ').replace(/(\d)\s*\u2013\s*(?=\d)/g,'$1 to ');
+const more=json('descriptions.json',{});
+for(const s of stops){const x=more[s.id];if(!x||!x.about){console.warn('WARNING no description',s.id,s.name);continue}s.about=x.about;s.todo=x.do||[];s.know=x.know||[]}
+for(const s of stops)for(const k of ['name','blurb','about','how','tip','mayNote','feeNote'])if(s[k])s[k]=s[k].replace(/\s*\u2014\s*/g,', ').replace(/(\d)\s*\u2013\s*(?=\d)/g,'$1 to ');
 // photos: shrink until the whole set fits the budget
 const photos={},thumbs={},raw={},dir=R('photos');
 const have=fs.existsSync(dir)?stops.map(s=>[s.id,['jpg','jpeg','png','webp'].map(x=>path.join(dir,s.id+'.'+x)).find(f=>fs.existsSync(f))]).filter(x=>x[1]):[];
