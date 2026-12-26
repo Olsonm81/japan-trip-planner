@@ -1614,7 +1614,7 @@ const Art=(()=>{
    travel(map,{path,kind,label,color,duration,onDone, doneLabel,round,follow,delay}) -> {stop,pause,resume,settle,arrived}
      label: text, or label(u) for a running price (u 0..1, 0..2 with round:true). Fit the map first, or pass follow:true.
      Both stay until stop(); settle() keeps only the line. Two-point plane and ferry paths become an arc.
-   journey(map,[{path,kind,from,to,minutes,price|fare (yen number or text),service,color}],{onLeg(i,leg),onDone}) -> {stop,pause,resume,next}
+   journey(map,[{path,kind,from,to,minutes,price|fare (yen number or text),service,color}],{onLeg(i,leg),onDone,onStop}) -> {stop,pause,resume,next}
      Draws its own caption panel in the map container and adds class mo-playing there (hides .ctl .bl .jump).
      onDone runs at the summary card or on early close. With reduced motion the person taps Next for each ride.
    pick(el,{kind,text}): el is a card or button.
@@ -1773,7 +1773,7 @@ function journey(map,legs,o={}){
     nb.hidden=true;icon();const b=L.latLngBounds([]);list.forEach(x=>b.extend(x.g.bounds));view(b,0);fin()}
   const fin=()=>{if(!ended){ended=true;if(o.onDone)o.onDone()}};
   function again(){trips.forEach(t=>t.stop());trips=[];paused=false;show(0)}
-  function stop(){if(dead)return;dead=true;cancelAnimationFrame(raf);trips.forEach(t=>t.stop());ghosts.forEach(g=>g.remove());map.off('unload',stop);ui.remove();root.classList.remove('mo-playing');if(playing===api)playing=null}
+  function stop(){if(dead)return;dead=true;cancelAnimationFrame(raf);trips.forEach(t=>t.stop());ghosts.forEach(g=>g.remove());map.off('unload',stop);ui.remove();root.classList.remove('mo-playing');if(playing===api)playing=null;if(o.onStop)o.onStop()}
   const pause=()=>{if(done||dead)return;paused=true;const t=trips[trips.length-1];t&&t.pause();icon()},resume=()=>{paused=false;last=0;const t=trips[trips.length-1];t&&t.resume();icon()},next=()=>{if(done||dead)return;todo=null;if(paused)resume();show(cur+1)};
   ui.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;if(m==='x'){stop();fin()}else if(m==='n'){next();if(done)pb.focus({preventScroll:true})}else if(done)again();else paused?resume():pause()});
   ui.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();stop();fin()}});
@@ -2324,8 +2324,9 @@ const Map1=(()=>{
     L.polyline(g.inner,{...off,pane:'ink',renderer:ri,color:'#24407F',weight:.7,opacity:.28,dashArray:'2 3'}).addTo(m);
     L.polyline(g.coast,{...off,pane:'ink',renderer:ri,color:'#1D2F6B',weight:1.1,smoothFactor:.6}).addTo(m);
     const T=Tiles(),att='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル (GSI)</a>';
-    pale=new T('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{minZoom:11,maxZoom:18,attribution:att,className:'pale'});
-    sat=new T('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',{minZoom:10,maxZoom:18,attribution:att});
+    // Leaflet rounds the zoom to load tiles but not to drop them, so a whole number here makes them flash half a step below it.
+    pale=new T('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{minZoom:10.5,maxZoom:18,attribution:att,className:'pale'});
+    sat=new T('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',{minZoom:9.5,maxZoom:18,attribution:att});
     (S.sat?sat:pale).addTo(m);
     route=L.layerGroup().addTo(m);country=L.layerGroup();labels=L.layerGroup();pins=L.layerGroup().addTo(m);
     const deco=(ll,cls,html,w,h)=>L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:'deco '+cls,html,iconSize:[w,h]})}).addTo(country);
@@ -2432,17 +2433,21 @@ const Map1=(()=>{
       if(!been.has(b)){been.add(b);outing(b)}was=b});
     const e=was==='Okinawa'?(S.outAirport==='OKA'?null:TR.fly(was,E.end)):TR.toAirport(was,S.outAirport);if(was==='Okinawa')drive(HOME(),AIR,S.base.label,'Naha Airport');if(e&&e.legs)e.legs.forEach(l=>out.push(tl(l)));
     return out.filter(l=>l.path&&l.path.length>1&&l.path.every(Boolean))}
-  function play(){if(!window.Motion)return;stopPlay();endRide();if(costs){costs=false;m.getContainer().querySelector('[data-costs]').setAttribute('aria-pressed',false);draw()}clearTimeout(hv);const legs=journeyLegs();if(!legs.length)return toast('Heart a few places first, then play the trip.');toast('A short version: every boat day, and the farthest outing in each area.');JR=Motion.journey(m,legs,{onDone(){}})}
+  function play(){if(!window.Motion)return;stopPlay();endRide();if(costs){costs=false;m.getContainer().querySelector('[data-costs]').setAttribute('aria-pressed',false);draw()}clearTimeout(hv);const legs=journeyLegs();if(!legs.length)return toast('Heart a few places first, then play the trip.');toast('A short version: every boat day, and the farthest outing in each area.');streets(false);JR=Motion.journey(m,legs,{onStop:()=>streets(true)})}
+  // The camera crosses the zoom where street maps start, again and again. One drawn background for the whole film keeps it from flashing.
+  const streets=on=>{if(on)(S.sat?sat:pale).addTo(m);else{m.removeLayer(pale);m.removeLayer(sat)}}
   let JR=null;const stopPlay=()=>{if(JR){JR.stop();JR=null}};
   const keys=(mk,f)=>{const e=mk.getElement();if(e)e.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();v.stopPropagation();f()}})};
+  // Pins are rebuilt on every zoom, so their pictures must be there at once.
+  const pinPic=s=>thumb(s).replace('loading="lazy" decoding="async"','decoding="sync"');
   function pin(s,tag){
-    const on=X.ids.has(s.id),mk=L.marker([s.lat,s.lng],{title:'',alt:s.name,riseOnHover:true,zIndexOffset:on?500:0,icon:L.divIcon({className:'pin'+(on?' on':''),iconSize:[52,52],iconAnchor:[26,58],html:`<div class="pi" style="--c:${ring(s)}">${thumb(s)}</div>${on?`<b class="hb">${ic('heart')}</b>`:''}${tag||''}`})});
+    const on=X.ids.has(s.id),mk=L.marker([s.lat,s.lng],{title:'',alt:s.name,riseOnHover:true,zIndexOffset:on?500:0,icon:L.divIcon({className:'pin'+(on?' on':''),iconSize:[52,52],iconAnchor:[26,58],html:`<div class="pi" style="--c:${ring(s)}">${pinPic(s)}</div>${on?`<b class="hb">${ic('heart')}</b>`:''}${tag||''}`})});
     mk.bindTooltip(`<div class="tip">${pic(s)}<div><b>${esc(s.name)}</b><span>${hrs(s.hours)}, ${price(s)}</span>${ride(s.id)?`<span class="tr">${ic('car')}${okiCar(s.id,ride(s.id))}</span>`:rail(s.id)?`<span class="tr">${ic(gic(rail(s.id).mode))}${esc(railText(rail(s.id)))}</span>`:''}</div></div>`,{direction:'top',offset:[0,-56],className:'tipbox',opacity:1});
     const open=()=>{if(PIN)return;mk.closeTooltip();choose(s.id)};mk.on('click',open);mk.on('mouseover',()=>hover(s.id));mk.on('mouseout',()=>hover());mk.addTo(pins);mk.getElement()?.setAttribute('aria-label',s.name);keys(mk,open);byPin.set(s.id,mk);
   }
   function stack({list,tag}){
     const b=L.latLngBounds(list.map(s=>[s.lat,s.lng])),n=list.filter(s=>X.ids.has(s.id)).length,h=list.slice(0,3);
-    const mk=L.marker(b.getCenter(),{alt:`${list.length} ideas here`,riseOnHover:true,zIndexOffset:n?400:100,icon:L.divIcon({className:'pin stack'+(n?' on':''),iconSize:[64,60],iconAnchor:[32,34],html:h.reverse().map((s,i)=>`<div class="pi s${i+3-h.length}" style="--c:${ring(s)}">${thumb(s)}</div>`).join('')+`<em>${list.length}</em>${n?`<b class="hb">${ic('heart')}</b>`:''}${tag||''}`})});
+    const mk=L.marker(b.getCenter(),{alt:`${list.length} ideas here`,riseOnHover:true,zIndexOffset:n?400:100,icon:L.divIcon({className:'pin stack'+(n?' on':''),iconSize:[64,60],iconAnchor:[32,34],html:h.reverse().map((s,i)=>`<div class="pi s${i+3-h.length}" style="--c:${ring(s)}">${pinPic(s)}</div>`).join('')+`<em>${list.length}</em>${n?`<b class="hb">${ic('heart')}</b>`:''}${tag||''}`})});
     const open=()=>{const far=b.getSouthWest().distanceTo(b.getNorthEast());if(far<70||m.getZoom()>=16)return listOf(list);
       const zz=Math.min(17,Math.max(m.getZoom()+1.5,m.getBoundsZoom(b,false,L.point(120,140))));calm?m.setView(b.getCenter(),zz):m.flyTo(b.getCenter(),zz,{duration:.8})};mk.on('click',open);
     mk.addTo(pins);mk.getElement()?.setAttribute('aria-label',`${list.length} ideas: ${list.slice(0,4).map(s=>s.name).join(', ')}`);keys(mk,open);for(const s of list)byPin.set(s.id,mk);

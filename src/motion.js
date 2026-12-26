@@ -6,7 +6,7 @@
    travel(map,{path,kind,label,color,duration,onDone, doneLabel,round,follow,delay}) -> {stop,pause,resume,settle,arrived}
      label: text, or label(u) for a running price (u 0..1, 0..2 with round:true). Fit the map first, or pass follow:true.
      Both stay until stop(); settle() keeps only the line. Two-point plane and ferry paths become an arc.
-   journey(map,[{path,kind,from,to,minutes,price|fare (yen number or text),service,color}],{onLeg(i,leg),onDone}) -> {stop,pause,resume,next}
+   journey(map,[{path,kind,from,to,minutes,price|fare (yen number or text),service,color}],{onLeg(i,leg),onDone,onStop}) -> {stop,pause,resume,next}
      Draws its own caption panel in the map container and adds class mo-playing there (hides .ctl .bl .jump).
      onDone runs at the summary card or on early close. With reduced motion the person taps Next for each ride.
    pick(el,{kind,text}): el is a card or button.
@@ -165,7 +165,7 @@ function journey(map,legs,o={}){
     nb.hidden=true;icon();const b=L.latLngBounds([]);list.forEach(x=>b.extend(x.g.bounds));view(b,0);fin()}
   const fin=()=>{if(!ended){ended=true;if(o.onDone)o.onDone()}};
   function again(){trips.forEach(t=>t.stop());trips=[];paused=false;show(0)}
-  function stop(){if(dead)return;dead=true;cancelAnimationFrame(raf);trips.forEach(t=>t.stop());ghosts.forEach(g=>g.remove());map.off('unload',stop);ui.remove();root.classList.remove('mo-playing');if(playing===api)playing=null}
+  function stop(){if(dead)return;dead=true;cancelAnimationFrame(raf);trips.forEach(t=>t.stop());ghosts.forEach(g=>g.remove());map.off('unload',stop);ui.remove();root.classList.remove('mo-playing');if(playing===api)playing=null;if(o.onStop)o.onStop()}
   const pause=()=>{if(done||dead)return;paused=true;const t=trips[trips.length-1];t&&t.pause();icon()},resume=()=>{paused=false;last=0;const t=trips[trips.length-1];t&&t.resume();icon()},next=()=>{if(done||dead)return;todo=null;if(paused)resume();show(cur+1)};
   ui.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;if(m==='x'){stop();fin()}else if(m==='n'){next();if(done)pb.focus({preventScroll:true})}else if(done)again();else paused?resume():pause()});
   ui.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();stop();fin()}});
