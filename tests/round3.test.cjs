@@ -1,7 +1,7 @@
 // Regression checks for the planning fixes R01 to R19, without a browser. Run: node tests/round3.test.cjs
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const L=require('../src/logic.js'),Rides=require('../src/rides.js'),Trains=require('../src/trains.js');
-const D=JSON.parse(fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8').match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]),S=D.stops,by=new Map(S.map(s=>[s.id,s]));
+const D=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/index.html'),'utf8').match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]),S=D.stops,by=new Map(S.map(s=>[s.id,s]));
 let n=0,bad=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log('FAIL '+m)}};
 const R=Rides.create(D.rides,D.roads,S),T=Trains.create(D.trains,D.taxi,S,Rides.cityTaxi),E=L.create(S,{travel:id=>R.hours(id)??T.hours(id),trip:(i,d)=>T.trip(i,d),hop:(a,b)=>T.hop(a,b).minutes});
 function run(start,nights,ids,o={}){const f=ids.map(i=>by.get(i)).filter(s=>s.region==='Fuji');let h={};for(const s of f)h[D.trains.access[s.id].fromHub]=(h[D.trains.access[s.id].fromHub]||0)+s.hours;T.setHub('Fuji',(h.odawara||0)>(h.kawaguchiko||0)?'odawara':'kawaguchiko');E.reset();E.setTrip({start,nights,end:o.end||'Tokyo'});const g=E.suggest(ids.map(id=>({id,score:2})),o.order||'north',o.set||null),p=g.plan;

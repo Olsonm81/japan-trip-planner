@@ -6,7 +6,7 @@ There is no server and no account. Trips and votes stay in each person's browser
 
 ## Use it
 
-Host the whole `dist/` folder (`index.html` plus `photos/`), for example with GitHub Pages. To use it offline or send one file, take `dist/Japan Trip Planner.html`, which has the photos inside.
+Host the whole `docs/` folder (`index.html` plus `photos/`), for example with GitHub Pages. To use it offline or send one file, take `docs/Japan Trip Planner.html`, which has the photos inside.
 
 - **Trip**: title, dates, travellers, voters, where to stay in Okinawa and last airport. You can keep several trips.
 - **Copy my setup link**: sends those settings to others. They confirm before anything changes.
@@ -18,7 +18,7 @@ Needs Node 20 or newer. The browser tests also need Chrome.
 
 ```
 npm install
-npm run build      # writes dist/index.html and dist/Japan Trip Planner.html
+npm run build      # writes docs/index.html and docs/Japan Trip Planner.html
 npm test           # planning rules, then the page at three screen sizes, rental car, kayaks and hotels
 npm run privacy    # looks for private words, see below
 ```

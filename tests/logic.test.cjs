@@ -1,7 +1,7 @@
 // Planning, codes, setup links and any-start rides, without a browser. Run: node tests/logic.test.cjs
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const L=require('../src/logic.js'),Rides=require('../src/rides.js'),Trains=require('../src/trains.js');
-const html=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8'),D=JSON.parse(html.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]),S=D.stops,by=new Map(S.map(s=>[s.id,s]));
+const html=fs.readFileSync(path.join(__dirname,'../docs/index.html'),'utf8'),D=JSON.parse(html.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]),S=D.stops,by=new Map(S.map(s=>[s.id,s]));
 let n=0;const ok=(c,m)=>{A(c,m);n++},eq=(a,b,m)=>{A.deepEqual(a,b,m);n++};
 const R=Rides.create(D.rides,D.roads,S),T=Trains.create(D.trains,D.taxi,S,Rides.cityTaxi),mk=()=>L.create(S,{travel:id=>R.hours(id)??T.hours(id),trip:(id,d)=>T.trip(id,d),hop:(a,b)=>T.hop(a,b).minutes});
 let E=mk();const P=ids=>ids.map(id=>({id,score:2})),dayOf=(pl,id)=>pl.days.find(d=>d.ids.includes(id));

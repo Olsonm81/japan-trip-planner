@@ -1,7 +1,7 @@
 // Uber or rental car, the US license guide and kayak trips. Run: node build.mjs && node tests/drive.mjs
 import A from 'node:assert/strict';import {createRequire} from 'node:module';import fs from 'node:fs';import {serve,launch,open,SIZES,root} from './lib.mjs';
 const require=createRequire(import.meta.url),Drive=require('../src/drive.js'),Rides=require('../src/rides.js');let n=0,fails=0;const ok=(c,m)=>{A(c,m);n++},eq=(a,b,m)=>{A.deepEqual(a,b,m);n++};
-const D=JSON.parse(fs.readFileSync(root+'/dist/index.html','utf8').match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]),by=new Map(D.stops.map(s=>[s.id,s]));
+const D=JSON.parse(fs.readFileSync(root+'/docs/index.html','utf8').match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]),by=new Map(D.stops.map(s=>[s.id,s]));
 /* the sums */
 {const R=Rides.create(D.rides,D.roads,D.stops),X=Drive.create(D.drive,{get:R.get,cars:R.cars,ferry:id=>D.rides.boats[id]},by),o=Drive.clean(null,D.drive.defaults);
  eq(o,{mode:'uber',van:null,days:null,done:[],a:{}});const day=(date,ids,f,t)=>({date,chain:R.chain(ids,f,t),stops:ids}),days=[day('2027-05-10',[],'airport'),day('2027-05-11',[101,102]),day('2027-05-12',[]),day('2027-05-13',[18]),day('2027-05-14',[11],'home','airport')];

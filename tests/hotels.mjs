@@ -1,7 +1,7 @@
 // Where to stay in Okinawa: areas, prices, best area and the setup link. Run: node build.mjs && node tests/hotels.mjs
 import A from 'node:assert/strict';import {createRequire} from 'node:module';import fs from 'node:fs';import {serve,launch,open,SIZES,root} from './lib.mjs';
 const require=createRequire(import.meta.url),Stay=require('../src/stay.js'),Logic=require('../src/logic.js');let n=0,fails=0;const ok=(c,m)=>{A(c,m);n++},eq=(a,b,m)=>{A.deepEqual(a,b,m);n++};
-const D=JSON.parse(fs.readFileSync(root+'/dist/index.html','utf8').match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]),H=Stay.create(D.hotels);
+const D=JSON.parse(fs.readFileSync(root+'/docs/index.html','utf8').match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]),H=Stay.create(D.hotels);
 /* the data and the sums */
 eq(H.list.length,8);for(const a of H.list){ok(a.low<a.mid&&a.mid<a.high,a.key+' prices');ok(a.src.length&&a.src.every(k=>D.hotels.sources[k]),a.key+' sources');ok(a.hotels.length>=2&&a.hotels.length<=3&&a.parkNote&&a.suits);for(const h of a.hotels)ok(/^https:/.test(h.url)&&h.price>0&&h.seen&&Stay.TIERS.includes(h.tier)&&(!h.family||h.familyNote)&&h.at.length===2,h.key)}
 ok(!/\u2014/.test(JSON.stringify(D.hotels)),'plain punctuation');

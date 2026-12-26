@@ -1,5 +1,5 @@
-// One command: node build.mjs  ->  dist/Japan Trip Planner.html
-// Also writes the same page to dist/index.html for web hosting.
+// One command: node build.mjs  ->  docs/Japan Trip Planner.html
+// Also writes the same page to docs/index.html for web hosting.
 // Reads whatever exists: stops_old.json (required), new_stops.json, route_stops.json, kayak_stops.json, patches.json, route_patches.json,
 // regions.json, trains.json, taxi.json, videos.json, hotels.json, assets/, photos/<id>.jpg, credits.json.
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createRequire} from 'node:module';
@@ -94,14 +94,14 @@ const parts={FONTS:fonts,LEAFLET_CSS:leafCss,CSS:read(R('src/style.css'))+opt('m
   LEAFLET_JS:js(read(path.join(LEAF,'leaflet.js')).replace(/\/\/# sourceMappingURL.*$/m,'')),
   JS:js(['stay.js','logic.js','rides.js','trains.js','drive.js','art.js','motion.js','tour.js','app.js'].map(opt).join('\n'))};
 const html=read(R('src/template.html')).replace(/\/\*%%(\w+)%%\*\//g,(m,k)=>{if(!(k in parts))throw Error('unknown slot '+k);return parts[k]});
-fs.mkdirSync(R('dist'),{recursive:true});
+fs.mkdirSync(R('docs'),{recursive:true});
 // Two copies of the same page: one offline file with everything inside, and a light one for hosting with its photos beside it.
-const fill=(h,d)=>h.replace('%%DATA%%',()=>safe(d)),out=R('dist/Japan Trip Planner.html');fs.writeFileSync(out,fill(html,data));
-fs.rmSync(R('dist/photos'),{recursive:true,force:true});fs.mkdirSync(R('dist/photos/small'),{recursive:true});
-const pick=(o,d,i)=>Object.fromEntries(Object.keys(o).map(id=>{const f=`photos/${d}${id}.webp`;fs.writeFileSync(R('dist',f),raw[id][i]);return[id,f]}));
+const fill=(h,d)=>h.replace('%%DATA%%',()=>safe(d)),out=R('docs/Japan Trip Planner.html');fs.writeFileSync(out,fill(html,data));
+fs.rmSync(R('docs/photos'),{recursive:true,force:true});fs.mkdirSync(R('docs/photos/small'),{recursive:true});
+const pick=(o,d,i)=>Object.fromEntries(Object.keys(o).map(id=>{const f=`photos/${d}${id}.webp`;fs.writeFileSync(R('docs',f),raw[id][i]);return[id,f]}));
 const web=fill(html,{...data,photos:pick(photos,'',0),thumbs:pick(thumbs,'small/',1)});
-fs.writeFileSync(R('dist/index.html'),web);fs.writeFileSync(R('dist/.nojekyll'),'');
+fs.writeFileSync(R('docs/index.html'),web);fs.writeFileSync(R('docs/.nojekyll'),'');
 const bad=web.replace(/base64,[A-Za-z0-9+/=]+/g,'').match(/.{0,40}(korea|busan).{0,40}/gi);
 if(bad){console.error('ERROR: unwanted place names found:',bad);process.exitCode=1}
 console.log(`sprites ${Object.keys(sprites).join()||'none'}, scenes ${Object.keys(scenes).join()||'none'}, landmarks ${landmarks.length}, trains ${trains?trains.legs.length+' legs, '+Object.keys(trains.access||{}).length+' places':'none yet'}`);
-console.log(`stops ${stops.length} (${old.length} old), photos ${Object.keys(photos).length}, videos ${videos.length}\n${path.relative(here,out)} ${(fs.statSync(out).size/1e6).toFixed(2)} MB, dist/index.html ${(fs.statSync(R('dist/index.html')).size/1e6).toFixed(2)} MB`);
+console.log(`stops ${stops.length} (${old.length} old), photos ${Object.keys(photos).length}, videos ${videos.length}\n${path.relative(here,out)} ${(fs.statSync(out).size/1e6).toFixed(2)} MB, docs/index.html ${(fs.statSync(R('docs/index.html')).size/1e6).toFixed(2)} MB`);
