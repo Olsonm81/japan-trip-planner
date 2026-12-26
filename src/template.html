@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Japan trip planner</title>
+<meta name="description" content="Pick places in Japan together, share out your nights and see what rides, trains and tickets cost.">
+<meta name="theme-color" content="#F7F8F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171E4B'/%3E%3Ccircle cx='16' cy='15' r='8' fill='%23F04A2E'/%3E%3Cpath d='M0 23q4-4 8 0t8 0 8 0 8 0v9H0z' fill='%2312A0A3'/%3E%3C/svg%3E">
+<style>/*%%FONTS%%*/</style>
+<style>/*%%LEAFLET_CSS%%*/</style>
+<style>/*%%CSS%%*/</style>
+</head>
+<body data-view="discover">
+<noscript><p style="padding:24px;font:18px sans-serif">This planner needs a web browser. Save the file, then open it with Chrome, Edge, Firefox or Safari.</p></noscript>
+<a class="skip" href="#main">Skip to the ideas</a>
+<header class="top">
+  <button class="brand" data-go="discover" aria-label="Japan trip planner, go to Discover"><span class="sun" aria-hidden="true"></span><b>Japan<br>planner</b></button>
+  <button class="tripb" id="tripBtn" data-tour="setup" aria-label="Your trips and settings"><i data-i="cal"></i><span><b id="tripName"></b><small id="countdown"></small></span><i data-i="edit"></i></button>
+  <nav class="tabs" aria-label="Main"><button data-go="discover"></button><button data-go="map"></button><button data-go="plan"></button><button data-go="family"></button></nav>
+  <div class="topright">
+    <button class="round help" data-help aria-label="Show me how it works"><i data-i="question"></i></button>
+    <label class="voter"><span class="vh">Who is choosing</span><i data-i="user"></i><select id="voter"></select></label>
+    <button class="btn love" id="openDeck" data-tour="deck" aria-label="Help me choose"><i data-i="cards"></i><span>Help me choose</span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section id="hero" aria-labelledby="headline">
+    <div class="say"><h1 id="headline"></h1><p id="why"></p><button class="btn love" id="deckHero"><i data-i="cards"></i>Help me choose</button></div>
+    <div id="screen" data-tour="split">
+      <div class="scenes" aria-hidden="true"><div id="scMain"></div><div id="scOki"></div><div class="folds" id="folds"></div></div>
+      <div class="side l" id="sideL"></div><div class="side r" id="sideR"></div>
+      <div id="seam"><div id="thumb" role="slider" tabindex="0" aria-label="Nights in Okinawa" aria-valuemin="0" aria-valuemax="13"><i data-i="lr"></i></div></div>
+      <ol id="nights" aria-hidden="true"></ol>
+    </div>
+    <div class="presets"><span id="dragHint">Drag the sun to try a split</span><span class="pbtns"><button data-split="9">Beach-heavy</button><button data-split="6">Balanced</button><button data-split="3">City-heavy</button></span><button class="btn" id="useSuggested"></button></div>
+    <section id="regionStrip" aria-label="Nights in each mainland region"></section>
+    <div id="impact"></div>
+  </section>
+  <section id="browse" aria-label="Browse ideas">
+    <div id="filters" data-tour="filters"></div>
+    <div class="cols"><div class="list"><p id="count" role="status"></p><div id="grid"></div><div id="videos"></div></div><div class="mapslot" id="slot"><div id="map" data-tour="map" role="region" aria-label="Map of ideas"></div></div></div>
+  </section>
+  <section id="plan" aria-label="Day plan"></section>
+  <section id="family" aria-label="Votes"></section>
+</main>
+<footer><p>Prices, hours and travel times are estimates. Check each place before you book.</p><span class="fl"><button class="link" data-help>Show me how it works</button><button class="link" data-guide>Driving in Okinawa</button><button class="link" id="openCredits">Credits and sources</button></span></footer>
+<nav class="tabbar" aria-label="Main"><button data-go="discover"></button><button data-go="map"></button><button data-go="plan"></button><button data-go="family"></button></nav>
+<dialog id="detail" aria-label="Activity details"></dialog>
+<dialog id="deck" aria-label="Help me choose"></dialog>
+<dialog id="modal" aria-label="Dialog"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="data">/*%%DATA%%*/</script>
+<script>/*%%LEAFLET_JS%%*/</script>
+<script>/*%%JS%%*/</script>
+</body>
+</html>

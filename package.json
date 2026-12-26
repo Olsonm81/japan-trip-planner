@@ -1,0 +1,18 @@
+{
+  "name": "japan-trip-planner",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A one-page Japan trip planner that a group can vote in, with no server.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/logic.test.cjs && node tests/features.mjs && node tests/drive.mjs && node tests/hotels.mjs && node tests/round3.test.cjs && node tests/round3.mjs",
+    "privacy": "node tests/privacy.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0"
+  }
+}

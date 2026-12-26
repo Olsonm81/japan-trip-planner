@@ -1,0 +1,51 @@
+{
+ "148": {
+  "region": "Fuji",
+  "fee": 6000,
+  "feeNote": "2-day Freepass from Odawara. ¥7,100 from Shinjuku",
+  "how": "Hakone Tozan line from Odawara, or Odakyu from Shinjuku",
+  "tip": "Better with one night in an onsen inn. The Freepass already covers the ropeway and the lake boat."
+ },
+ "149": {
+  "region": "Fuji"
+ },
+ "150": {
+  "region": "Tochigi",
+  "top": true,
+  "source": "https://watabi.org/en/articles/nikko-guide",
+  "sourceLabel": "Watabi Nikko guide",
+  "tip": "Arrive at opening time, before the day trips from Tokyo. The old combined temple and shrine ticket is suspended."
+ },
+ "151": {
+  "region": "Fuji",
+  "name": "Lake Kawaguchiko shore",
+  "hours": 2.5,
+  "fee": 0,
+  "cost": "Free",
+  "feeNote": "The lake is free. The ropeway is listed separately",
+  "blurb": "Get as close to Fuji as a day trip allows. Walk or cycle the north shore and photograph the peak across the water.",
+  "query": "Lake Kawaguchiko",
+  "mayNote": "Go when the morning is clear, as cloud often covers the peak later in the day."
+ },
+ "152": {
+  "region": "Fuji",
+  "how": "Fujikyu line to Shimo-Yoshida, 10 min and ¥310 from Kawaguchiko, then a 15 min climb"
+ },
+ "196": {
+  "region": "Hiroshima",
+  "name": "Hiroshima Peace Memorial Museum",
+  "setting": "inside",
+  "hours": 2,
+  "top": true,
+  "feeNote": "Museum entry",
+  "blurb": "A sober, personal museum about August 6, 1945. It is one of the most important stops in Japan. Give it time and quiet.",
+  "tip": "Book online for the first hour or last 90 minutes, when reservations are required.",
+  "how": "Tram from Hiroshima Station, about 15 to 20 min"
+ },
+ "197": {
+  "region": "Hiroshima",
+  "area": "Miyajima",
+  "tip": "Stay past the last tour groups to see the gate lit up in the evening.",
+  "how": "JR to Miyajimaguchi, 28 min, ¥420, then a 10 min ferry, about ¥200 plus ¥100 island tax"
+ }
+}

@@ -1,0 +1,586 @@
+{
+ "checked": "Dec 26, 2026",
+ "sources": {
+  "naha": {
+   "label": "Hotels.com, Naha, stays of May 6 to 11",
+   "url": "https://ar.hoteles.com/en/de728477/hotels-naha-japan/monthTab6"
+  },
+  "nahak": {
+   "label": "KAYAK, Naha, October 2026",
+   "url": "https://www.kayak.com/Naha-Hotels.28634.hotel.ksp"
+  },
+  "roynet": {
+   "label": "Daiwa Roynet Omoromachi, parking",
+   "url": "https://daiwaroynet.jp/en/naha-omoromachi"
+  },
+  "blossom": {
+   "label": "Expedia, JR Kyushu Blossom Naha",
+   "url": "https://www.expedia.com/Naha-Hotels-JR-Kyushu-Hotel-Blossom-Naha.h18554181.Hotel-Information"
+  },
+  "rizzan": {
+   "label": "Expedia, Rizzan Sea Park Hotel",
+   "url": "https://www.expedia.com/Onna-Hotels-Rizzan-Sea-Park-Hotel-Tancha-Bay.h4980630.Hotel-Information"
+  },
+  "manza": {
+   "label": "IHG, ANA InterContinental Manza, parking",
+   "url": "https://www.ihg.com/intercontinental/hotels/us/en/okinawa/okaha/hoteldetail/directions"
+  },
+  "yugaf": {
+   "label": "Trip.com, Hotel Yugaf Inn",
+   "url": "https://ae.trip.com/hotels/nago-hotel-detail-704038/hotel-yugaf-inn-okinawa"
+  },
+  "chatan": {
+   "label": "KAYAK, Chatan hotels",
+   "url": "https://www.kayak.com/Chatan-Hotels.71276.hotel.ksp"
+  },
+  "vessel": {
+   "label": "KAYAK, Vessel Hotel Campana, October 2026",
+   "url": "https://www.kayak.com/Chatan-Hotels-Vessel-Hotel-Campana-Okinawa.423530.ksp"
+  },
+  "koza": {
+   "label": "KAYAK, Hotel Koza",
+   "url": "https://www.kayak.com/Okinawa-Hotels-Hotel-Koza.2977540.ksp"
+  },
+  "century": {
+   "label": "KAYAK, Hotel New Century",
+   "url": "https://www.nz.kayak.com/Okinawa-Hotels-Hotel-New-Century.619789.ksp"
+  },
+  "crown": {
+   "label": "Expedia, Crown Hotel Okinawa",
+   "url": "https://www.expedia.com/Okinawa-Hotels-Crown-Hotel-Okinawa.h4757486.Hotel-Information"
+  },
+  "onna": {
+   "label": "Expedia, Onna, November 2026",
+   "url": "https://www.expedia.com/Onna-Hotels.d182159.Travel-Guide-Hotels"
+  },
+  "orion": {
+   "label": "KAYAK, Hotel Orion Motobu, October 2026",
+   "url": "https://www.kayak.com/Motobu-Hotels-Hotel-Orion-Motobu-Resort-Spa.742799.ksp"
+  },
+  "orionroom": {
+   "label": "Hotel Orion Motobu, rooms and parking",
+   "url": "https://www.okinawaresort-orion.com/english/room"
+  },
+  "mahaina": {
+   "label": "Trip.com, Hotel Mahaina",
+   "url": "https://us.trip.com/hotels/motobu-hotel-detail-703608/hotel-mahaina-wellness-resorts-okinawa/"
+  },
+  "nago": {
+   "label": "Hotels.com, Nago, May and June stays",
+   "url": "https://www.hoteles.com/de720268/hotels-nago-japan/"
+  },
+  "super": {
+   "label": "KAYAK, Super Hotel Nago",
+   "url": "https://www.kayak.com/Nago-Hotels-Super-Hotel-Okinawa-Nago.698034.ksp"
+  },
+  "zamami": {
+   "label": "Hotels.com, Zamami, May average",
+   "url": "https://www.hoteles.com/en/de720360/hotels-zamami-japan/monthTab4"
+  }
+ },
+ "areas": [
+  {
+   "key": "kokusai",
+   "name": "Naha, Kokusai Street",
+   "short": "Naha",
+   "at": [
+    26.2155,
+    127.688
+   ],
+   "low": 7500,
+   "mid": 16000,
+   "high": 24000,
+   "suits": "Food, markets and no car. The monorail runs to the airport.",
+   "park": 1500,
+   "parkNote": "Most city hotels charge. JR Kyushu Blossom asks ¥1,500 a night and Daiwa Roynet Omoromachi ¥1,100.",
+   "src": [
+    "naha",
+    "nahak",
+    "blossom",
+    "roynet"
+   ],
+   "find": "Kokusai Street Naha",
+   "hotels": [
+    {
+     "key": "omo5",
+     "name": "OMO5 Okinawa Naha",
+     "tier": "low",
+     "price": 11400,
+     "at": [
+      26.2178,
+      127.6795
+     ],
+     "url": "https://ar.hoteles.com/en/de728477/hotels-naha-japan/monthTab6",
+     "seen": "Seen for a night in early May",
+     "family": null
+    },
+    {
+     "key": "blossom",
+     "name": "JR Kyushu Hotel Blossom Naha",
+     "tier": "mid",
+     "price": 15800,
+     "at": [
+      26.2178,
+      127.6905
+     ],
+     "url": "https://ar.hoteles.com/en/de728477/hotels-naha-japan/monthTab6",
+     "seen": "Seen for a night in early May",
+     "family": true,
+     "familyNote": "The family room sleeps 4",
+     "park": 1500
+    },
+    {
+     "key": "hyattnaha",
+     "name": "Hyatt Regency Naha",
+     "tier": "high",
+     "price": 19700,
+     "at": [
+      26.2135,
+      127.6905
+     ],
+     "url": "https://ar.hoteles.com/en/de728477/hotels-naha-japan/monthTab6",
+     "seen": "Seen for a night in early May. October prices were from ¥28,000",
+     "family": null
+    }
+   ]
+  },
+  {
+   "key": "asahibashi",
+   "name": "Naha, near the airport",
+   "short": "Asahibashi",
+   "at": [
+    26.2115,
+    127.6765
+   ],
+   "low": 9500,
+   "mid": 15000,
+   "high": 23000,
+   "suits": "Early flights, the bus terminal and short stays.",
+   "park": 1500,
+   "parkNote": "Most city hotels charge. We used ¥1,500, so ask yours.",
+   "src": [
+    "naha",
+    "nahak"
+   ],
+   "find": "Asahibashi Naha",
+   "hotels": [
+    {
+     "key": "mercure",
+     "name": "Mercure Okinawa Naha",
+     "tier": "low",
+     "price": 9600,
+     "at": [
+      26.2078,
+      127.679
+     ],
+     "url": "https://ar.hoteles.com/en/de728477/hotels-naha-japan/monthTab6",
+     "seen": "Seen for a night in early May",
+     "family": null
+    },
+    {
+     "key": "harborview",
+     "name": "Okinawa Harborview Hotel",
+     "tier": "mid",
+     "price": 15500,
+     "at": [
+      26.2115,
+      127.683
+     ],
+     "url": "https://www.kayak.com/Naha-Hotels.28634.hotel.ksp",
+     "seen": "Between a November and an October price",
+     "family": null
+    },
+    {
+     "key": "rihga",
+     "name": "Rihga Royal Gran Okinawa",
+     "tier": "high",
+     "price": 23100,
+     "at": [
+      26.2118,
+      127.6745
+     ],
+     "url": "https://www.kayak.com/Naha-Hotels.28634.hotel.ksp",
+     "seen": "Seen for October",
+     "family": null
+    }
+   ]
+  },
+  {
+   "key": "chatan",
+   "name": "Chatan, American Village",
+   "short": "Chatan",
+   "at": [
+    26.3162,
+    127.7555
+   ],
+   "low": 12000,
+   "mid": 20000,
+   "high": 32000,
+   "suits": "Beach, sunset walks, shops and places to eat, all on foot.",
+   "park": 0,
+   "parkNote": "Free at Vessel Hotel Campana. Ask other hotels.",
+   "src": [
+    "chatan",
+    "vessel"
+   ],
+   "find": "American Village Chatan",
+   "hotels": [
+    {
+     "key": "lagent",
+     "name": "La'gent Hotel Okinawa Chatan",
+     "tier": "low",
+     "price": 11700,
+     "at": [
+      26.3135,
+      127.756
+     ],
+     "url": "https://www.kayak.com/Chatan-Hotels-Vessel-Hotel-Campana-Okinawa.423530.ksp",
+     "seen": "From-price seen in October",
+     "family": null
+    },
+    {
+     "key": "lequ",
+     "name": "Lequ Okinawa Chatan Spa and Resort",
+     "tier": "mid",
+     "price": 19800,
+     "at": [
+      26.3158,
+      127.756
+     ],
+     "url": "https://www.kayak.com/Chatan-Hotels-Vessel-Hotel-Campana-Okinawa.423530.ksp",
+     "seen": "From-price seen in October",
+     "family": null
+    },
+    {
+     "key": "vessel",
+     "name": "Vessel Hotel Campana Okinawa",
+     "tier": "high",
+     "price": 32000,
+     "at": [
+      26.3165,
+      127.7545
+     ],
+     "url": "https://www.kayak.com/Chatan-Hotels-Vessel-Hotel-Campana-Okinawa.423530.ksp",
+     "seen": "Middle of its cheapest and dearest months",
+     "family": null
+    }
+   ]
+  },
+  {
+   "key": "koza",
+   "name": "Okinawa City, Koza",
+   "short": "Okinawa City",
+   "at": [
+    26.3392,
+    127.8002
+   ],
+   "low": 7000,
+   "mid": 8700,
+   "high": 22000,
+   "suits": "Low prices, live music and quick drives north or south.",
+   "park": 0,
+   "parkNote": "Free at Hotel New Century and for one car at Crown Hotel.",
+   "src": [
+    "koza",
+    "century",
+    "crown"
+   ],
+   "find": "Okinawa City Koza",
+   "hotels": [
+    {
+     "key": "hotelkoza",
+     "name": "Hotel Koza",
+     "tier": "low",
+     "price": 6900,
+     "at": [
+      26.3375,
+      127.8008
+     ],
+     "url": "https://www.kayak.com/Okinawa-Hotels-Hotel-Koza.2977540.ksp",
+     "seen": "Its May average",
+     "family": null
+    },
+    {
+     "key": "century",
+     "name": "Hotel New Century",
+     "tier": "mid",
+     "price": 8700,
+     "at": [
+      26.3378,
+      127.8018
+     ],
+     "url": "https://www.nz.kayak.com/Okinawa-Hotels-Hotel-New-Century.619789.ksp",
+     "seen": "Its May average, read as New Zealand dollars",
+     "family": null
+    },
+    {
+     "key": "crown",
+     "name": "Crown Hotel Okinawa",
+     "tier": "mid",
+     "price": 8700,
+     "at": [
+      26.3385,
+      127.8035
+     ],
+     "url": "https://www.expedia.com/Okinawa-Hotels-Crown-Hotel-Okinawa.h4757486.Hotel-Information",
+     "seen": "Lowest rate on its page",
+     "family": true,
+     "familyNote": "Twin rooms sleep 4 and the triple sleeps 5"
+    }
+   ]
+  },
+  {
+   "key": "onna",
+   "name": "Onna resort coast",
+   "short": "Onna",
+   "at": [
+    26.497,
+    127.853
+   ],
+   "low": 16500,
+   "mid": 26000,
+   "high": 70000,
+   "suits": "A resort with its own beach, pools and snorkel trips.",
+   "park": 500,
+   "parkNote": "Rizzan charges ¥500 a day. ANA Manza charges ¥1,000 for a whole stay.",
+   "src": [
+    "onna",
+    "rizzan",
+    "manza"
+   ],
+   "find": "Onna Okinawa resort",
+   "hotels": [
+    {
+     "key": "rizzan",
+     "name": "Rizzan Sea Park Hotel Tancha Bay",
+     "tier": "low",
+     "price": 16500,
+     "at": [
+      26.4655,
+      127.8205
+     ],
+     "url": "https://www.expedia.com/Onna-Hotels.d182159.Travel-Guide-Hotels",
+     "seen": "Seen for November",
+     "family": true,
+     "familyNote": "Standard rooms sleep up to 5",
+     "park": 500
+    },
+    {
+     "key": "manza",
+     "name": "ANA InterContinental Manza Beach",
+     "tier": "mid",
+     "price": 24900,
+     "at": [
+      26.5053,
+      127.8556
+     ],
+     "url": "https://www.expedia.com/Onna-Hotels.d182159.Travel-Guide-Hotels",
+     "seen": "Seen for November",
+     "family": null,
+     "park": 0,
+     "parkNote": "Parking is ¥1,000 once for the whole stay, so add it yourself"
+    },
+    {
+     "key": "halekulani",
+     "name": "Halekulani Okinawa",
+     "tier": "high",
+     "price": 69800,
+     "at": [
+      26.5245,
+      127.905
+     ],
+     "url": "https://www.expedia.com/Onna-Hotels.d182159.Travel-Guide-Hotels",
+     "seen": "Seen for November",
+     "family": null
+    }
+   ]
+  },
+  {
+   "key": "nago",
+   "name": "Nago",
+   "short": "Nago",
+   "at": [
+    26.592,
+    127.979
+   ],
+   "low": 8500,
+   "mid": 13500,
+   "high": 41000,
+   "suits": "Aquarium, JUNGLIA and Yanbaru days at city hotel prices.",
+   "park": 0,
+   "parkNote": "Free at Super Hotel Nago. Hotel Yugaf Inn charges ¥1,000 a day.",
+   "src": [
+    "nago",
+    "super",
+    "yugaf"
+   ],
+   "find": "Nago Okinawa",
+   "hotels": [
+    {
+     "key": "yugaf",
+     "name": "Hotel Yugaf Inn Okinawa",
+     "tier": "low",
+     "price": 7400,
+     "at": [
+      26.5985,
+      127.9645
+     ],
+     "url": "https://www.hoteles.com/de720268/hotels-nago-japan/",
+     "seen": "Seen for a night in June",
+     "family": null,
+     "park": 1000
+    },
+    {
+     "key": "super",
+     "name": "Super Hotel Okinawa Nago",
+     "tier": "low",
+     "price": 9900,
+     "at": [
+      26.601,
+      127.959
+     ],
+     "url": "https://www.hoteles.com/de720268/hotels-nago-japan/",
+     "seen": "Seen for a night in June",
+     "family": null
+    },
+    {
+     "key": "busena",
+     "name": "The Busena Terrace",
+     "tier": "high",
+     "price": 41100,
+     "at": [
+      26.5405,
+      127.937
+     ],
+     "url": "https://www.hoteles.com/de720268/hotels-nago-japan/",
+     "seen": "Seen for a night in late May",
+     "family": null
+    }
+   ]
+  },
+  {
+   "key": "motobu",
+   "name": "Motobu, by the aquarium",
+   "short": "Motobu",
+   "at": [
+    26.69,
+    127.883
+   ],
+   "low": 14000,
+   "mid": 34000,
+   "high": 58000,
+   "suits": "Aquarium at opening time, Bise and Kouri Island.",
+   "park": 0,
+   "parkNote": "Free at Hotel Orion. A guest paid ¥1,000 a night at Hotel Mahaina.",
+   "src": [
+    "orion",
+    "orionroom",
+    "mahaina"
+   ],
+   "find": "Motobu Okinawa aquarium",
+   "hotels": [
+    {
+     "key": "royalview",
+     "name": "Royal View Hotel Churaumi",
+     "tier": "low",
+     "price": 11900,
+     "at": [
+      26.6935,
+      127.882
+     ],
+     "url": "https://www.kayak.com/Motobu-Hotels-Hotel-Orion-Motobu-Resort-Spa.742799.ksp",
+     "seen": "From-price seen in October",
+     "family": null
+    },
+    {
+     "key": "mahaina",
+     "name": "Hotel Mahaina Wellness Resort",
+     "tier": "mid",
+     "price": 33900,
+     "at": [
+      26.6835,
+      127.887
+     ],
+     "url": "https://us.trip.com/hotels/motobu-hotel-detail-703608/hotel-mahaina-wellness-resorts-okinawa/",
+     "seen": "Average on its Trip.com page",
+     "family": null,
+     "park": 1000
+    },
+    {
+     "key": "orion",
+     "name": "Hotel Orion Motobu Resort",
+     "tier": "high",
+     "price": 58400,
+     "at": [
+      26.7005,
+      127.88
+     ],
+     "url": "https://www.kayak.com/Motobu-Hotels-Hotel-Orion-Motobu-Resort-Spa.742799.ksp",
+     "seen": "Average weeknight in October",
+     "family": true,
+     "familyNote": "Ocean Wing rooms sleep up to 4"
+    }
+   ]
+  },
+  {
+   "key": "kerama",
+   "name": "Kerama Islands, Zamami and Tokashiki",
+   "short": "Kerama Islands",
+   "at": [
+    26.2285,
+    127.303
+   ],
+   "start": [
+    26.2255,
+    127.6845
+   ],
+   "port": "Tomari Port",
+   "ferry": 7610,
+   "hours": 2.2,
+   "low": 13000,
+   "mid": 33500,
+   "high": 45000,
+   "suits": "One or two quiet nights by clear water, not a base for the main island.",
+   "park": 1000,
+   "parkNote": "The car stays at Tomari Port. We use a guess of ¥1,000 a day.",
+   "src": [
+    "zamami"
+   ],
+   "find": "Zamami Okinawa",
+   "hotels": [
+    {
+     "key": "tokashiku",
+     "name": "Tokashiku Marine Village",
+     "tier": "low",
+     "price": 13200,
+     "at": [
+      26.1864,
+      127.3495
+     ],
+     "url": "https://www.hoteles.com/en/de720360/hotels-zamami-japan/monthTab4",
+     "seen": "Seen for January. The place card uses ¥45,000 for a room",
+     "family": null
+    },
+    {
+     "key": "oceana",
+     "name": "Oceana Portvillage Zamami",
+     "tier": "mid",
+     "price": 27000,
+     "at": [
+      26.2299,
+      127.3044
+     ],
+     "url": "https://www.hoteles.com/en/de720360/hotels-zamami-japan/monthTab4",
+     "seen": "Seen for January. The place card uses ¥39,000 for a room",
+     "family": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Prices are guesses for one room and two adults, before some taxes. We turned dollar prices into yen at ¥150 and rounded them.",
+  "Naha, Nago, Okinawa City and Zamami use prices seen for May, or May and June. We found no May price for Chatan, Onna or Motobu, so those come from other months.",
+  "May 1 to 5 is a holiday week and costs far more.",
+  "Hotel pins are approximate."
+ ]
+}

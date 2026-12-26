@@ -1,0 +1,80 @@
+{
+ "214": {
+  "months": [
+   12,
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "228": {
+  "months": [
+   4,
+   5
+  ]
+ },
+ "255": {
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ "109": {
+  "kayak": {
+   "type": "tour",
+   "guideRequired": true,
+   "minAge": 3
+  }
+ },
+ "133": {
+  "closedDays": [
+   2
+  ]
+ },
+ "206": {
+  "closedDays": [
+   3
+  ],
+  "tip": "Closed on Wednesdays except public holidays. Check the park calendar before you go."
+ },
+ "186": {
+  "closedDays": [
+   3
+  ],
+  "closedMost": true,
+  "season": [
+   "03-01",
+   "12-29"
+  ],
+  "mayNote": "The gorge is deep green in May."
+ },
+ "208": {
+  "season": [
+   "04-10",
+   "11-20"
+  ]
+ },
+ "203": {
+  "season": [
+   "04-15",
+   "11-30"
+  ]
+ },
+ "212": {
+  "season": [
+   "03-20",
+   "12-13"
+  ]
+ },
+ "74": {
+  "blurb": "A riverside stroll. Roses usually bloom around mid-May and again in autumn."
+ }
+}

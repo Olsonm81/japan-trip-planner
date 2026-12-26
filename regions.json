@@ -1,0 +1,82 @@
+{
+ "Tochigi": {
+  "pitch": "Gold shrines, waterfalls and hot springs in cedar mountains north of Tokyo.",
+  "mayWeather": "Like Tokyo in the lowlands, and several degrees cooler up in Nikko. Bring a layer.",
+  "minNights": 1,
+  "idealNights": 2,
+  "why": "One night lets you reach the Nikko shrines before the day-trip crowds. Two add the lake, a waterfall or a hot spring town.",
+  "sources": []
+ },
+ "Tokyo": {
+  "pitch": "The biggest choice of theme parks, food and neighbourhoods, plus an easy day in Kamakura.",
+  "mayWeather": "Average high 23.6°C and low 14.6°C, with 140 mm of rain in May. The rainy season normally starts around June 7, so late May is usually comfortable.",
+  "minNights": 3,
+  "idealNights": 5,
+  "why": "Three nights suit the main sights and one theme park. Five leave room for a day trip.",
+  "transfer": "Haneda is the arrival point from Naha, about 2 h 30 min by air. From Kyoto the fastest train takes about 2 h 15 min and costs ¥14,170 reserved.",
+  "sources": [
+   "https://www.data.jma.go.jp/stats/data/en/normal/normal.html",
+   "https://www.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_baiu.html",
+   "https://hiddenjapan-gems.com/tokyo-to-kyoto-shinkansen/",
+   "https://www.sumo.or.jp/EnTicket/year_schedule/"
+  ]
+ },
+ "Fuji": {
+  "pitch": "Lake views of Mt. Fuji, and the hot springs and ropeway of Hakone.",
+  "mayWeather": "Mild days and cool evenings. Clear mornings are the best chance to see the mountain, and it is often hidden by cloud.",
+  "minNights": 1,
+  "idealNights": 2,
+  "why": "One night gives you two mornings to try for a clear view. A second lets you do both the lakes and Hakone.",
+  "sources": []
+ },
+ "Kyoto": {
+  "pitch": "Temples, bamboo, geisha lanes and the friendliest deer in Japan, all in fresh May green.",
+  "mayWeather": "Average high 25.1°C and low 14.5°C, with 151 mm of rain in May. The rainy season normally starts around June 6.",
+  "minNights": 2,
+  "idealNights": 3,
+  "why": "Two nights allow early starts at Fushimi Inari and Arashiyama before the crowds. A third adds Nara and Uji.",
+  "transfer": "Nozomi from Tokyo takes about 2 h 15 min and costs ¥14,170 for a reserved seat. An announced ¥700 rise applies only to tickets bought from July 1, 2027. Hotels add a city tax of ¥200 to ¥1,000 per person per night at most price levels.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kyoto",
+   "https://www.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_baiu.html",
+   "https://hiddenjapan-gems.com/tokyo-to-kyoto-shinkansen/",
+   "https://www.aol.com/articles/kyoto-trip-costs-set-rise-112159356.html"
+  ]
+ },
+ "Osaka": {
+  "pitch": "Street food, Universal Studios and an easy base for Himeji and Kobe.",
+  "mayWeather": "Average high 24.9°C and low 16.0°C, with 137 mm of rain in May. The rainy season normally starts around June 6.",
+  "minNights": 2,
+  "idealNights": 3,
+  "why": "Two nights fit Dotonbori and Universal. A third lets you add Himeji or Kobe.",
+  "transfer": "Fly direct from Naha in about 2 h, typically US$90 to $265. By Nozomi from Tokyo allow about 2.5 h. Budget a little above the ¥14,170 Kyoto fare.",
+  "sources": [
+   "https://www.data.jma.go.jp/stats/data/en/normal/normal.html",
+   "https://www.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_baiu.html",
+   "https://www.expedia.com/lp/flights/oka/itm/naha-to-osaka",
+   "https://hiddenjapan-gems.com/tokyo-to-kyoto-shinkansen/"
+  ]
+ },
+ "Hiroshima": {
+  "pitch": "The Peace Park, the floating torii of Miyajima and layered okonomiyaki.",
+  "mayWeather": "Warm and comfortable, usually before the June rains.",
+  "minNights": 1,
+  "idealNights": 2,
+  "why": "One night covers the Peace Park and Miyajima. Two let you stay on the island after the day visitors leave.",
+  "sources": []
+ },
+ "Okinawa": {
+  "pitch": "Warm sea, Ryukyu history and small islands a boat ride away.",
+  "mayWeather": "Average high 27.0°C and low 22.1°C in Naha, with 245 mm of rain in May. The rainy season normally runs from about May 10 to June 21, so expect humid days and some heavy rain.",
+  "minNights": 4,
+  "idealNights": 6,
+  "why": "Four nights cover Naha, the central coast and one big day out. Six add a northern day, an island and a spare day if boats are cancelled. Long taxi days are the hidden cost.",
+  "transfer": "Fly Naha to Tokyo Haneda in about 2 h 30 min, typically US$105 to $315 one way. Naha to Osaka takes about 2 h, typically US$90 to $265. Fares move with season and booking date.",
+  "sources": [
+   "https://www.data.jma.go.jp/stats/data/en/normal/normal.html",
+   "https://www.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_baiu.html",
+   "https://www.expedia.com/lp/flights/oka/hnd/naha-to-tokyo",
+   "https://www.expedia.com/lp/flights/oka/itm/naha-to-osaka"
+  ]
+ }
+}

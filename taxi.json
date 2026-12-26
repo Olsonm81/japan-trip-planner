@@ -1,0 +1,76 @@
+{
+ "tokyo": {
+  "startFare": 500,
+  "startKm": 1.0,
+  "stepFare": 100,
+  "stepM": 232,
+  "nightPct": 20,
+  "source": "https://taxi-japan.or.jp/zius/wp-content/uploads/2026/06/２．taxi_today_2026（タクシーの運賃・料金）.pdf",
+  "uberNote": "Uber calls a licensed taxi here. You pay the meter plus a ¥100 app charge and a booking fee of up to ¥680. Easy to get in central Tokyo. The GO app is a good backup.",
+  "since": "April 20, 2026",
+  "uberSource": "https://hiddenjapan-gems.com/uber-in-japan/",
+  "nightNote": "Late night surcharge, normally 20% from 22:00 to 5:00. Standard practice, not confirmed in the source."
+ },
+ "tochigi": {
+  "startFare": 500,
+  "startKm": 0.9,
+  "stepFare": 100,
+  "stepM": 221,
+  "nightPct": 20,
+  "source": "https://wwwtb.mlit.go.jp/kanto/content/000374206.pdf",
+  "uberNote": "Uber calls a licensed taxi here. You pay the meter plus a ¥100 app charge and a booking fee of up to ¥680. Uber lists the whole prefecture, but expect few cars outside Utsunomiya. In Nikko and Kinugawa, ask your hotel or use the station rank.",
+  "since": "June 22, 2026",
+  "uberSource": "https://hiddenjapan-gems.com/uber-in-japan/",
+  "nightNote": "Late night surcharge, normally 20% from 22:00 to 5:00. Standard practice, not confirmed in the source."
+ },
+ "fuji": {
+  "startFare": 600,
+  "startKm": 1.1,
+  "stepFare": 100,
+  "stepM": 231,
+  "nightPct": 20,
+  "source": "https://wwwtb.mlit.go.jp/kanto/content/000374206.pdf",
+  "est": true,
+  "note": "This is the Yamanashi rate. Hakone is in Kanagawa, which has its own meter that was not checked. The lake towns may also sit in a different Yamanashi fare area.",
+  "uberNote": "Uber calls a licensed taxi here. You pay the meter plus a ¥100 app charge and a booking fee of up to ¥680. Uber lists the Mt. Fuji towns, with hire cars at Kawaguchiko. Cars are few there and in Hakone, so book ahead by phone for early or late trips.",
+  "since": "June 22, 2026",
+  "uberSource": "https://hiddenjapan-gems.com/uber-in-japan/",
+  "nightNote": "Late night surcharge, normally 20% from 22:00 to 5:00. Standard practice, not confirmed in the source."
+ },
+ "kyoto": {
+  "startFare": 500,
+  "startKm": 0.9,
+  "stepFare": 100,
+  "stepM": 255,
+  "nightPct": 20,
+  "source": "https://go.goinc.jp/en/search/kyoto",
+  "uberNote": "Uber calls a licensed taxi here. You pay the meter plus a ¥100 app charge and a booking fee of up to ¥680. Works across the city. Taxis also wait at the station and main sights.",
+  "since": "August 6, 2025",
+  "uberSource": "https://hiddenjapan-gems.com/uber-in-japan/",
+  "nightNote": "Late night surcharge, normally 20% from 22:00 to 5:00. Standard practice, not confirmed in the source."
+ },
+ "osaka": {
+  "startFare": 600,
+  "startKm": 1.2,
+  "stepFare": 100,
+  "stepM": 231,
+  "nightPct": 20,
+  "source": "https://go.goinc.jp/en/search/osaka",
+  "uberNote": "Uber calls a licensed taxi here. You pay the meter plus a ¥100 app charge and a booking fee of up to ¥680. Works across the city, with hire cars too.",
+  "uberSource": "https://hiddenjapan-gems.com/uber-in-japan/",
+  "nightNote": "Late night surcharge, normally 20% from 22:00 to 5:00. Standard practice, not confirmed in the source."
+ },
+ "hiroshima": {
+  "startFare": 800,
+  "startKm": 1.45,
+  "stepFare": 100,
+  "stepM": 300,
+  "nightPct": 20,
+  "source": "https://wwwtb.mlit.go.jp/chugoku/content/000361364.pdf",
+  "note": "Some cabs start at ¥700 for 1.15 km instead.",
+  "uberNote": "Uber calls a licensed taxi here. You pay the meter plus a ¥100 app charge and a booking fee of up to ¥680. Works in the city. Miyajima, Onomichi and the small islands have few cars, so do not count on it there.",
+  "since": "December 5, 2025",
+  "uberSource": "https://hiddenjapan-gems.com/uber-in-japan/",
+  "nightNote": "Late night surcharge, normally 20% from 22:00 to 5:00. Standard practice, not confirmed in the source."
+ }
+}

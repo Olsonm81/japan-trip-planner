@@ -1,0 +1,288 @@
+{
+ "car": {
+  "file": "car.webp",
+  "frame": 128,
+  "frames": 16,
+  "zeroHeading": "east",
+  "direction": "ccw"
+ },
+ "vehicles": {
+  "car": {
+   "file": "car.webp",
+   "frame": 128,
+   "frames": 16,
+   "zeroHeading": "east",
+   "direction": "ccw"
+  },
+  "shinkansen": {
+   "file": "shinkansen.webp",
+   "frame": 128,
+   "frames": 16,
+   "zeroHeading": "east",
+   "direction": "ccw"
+  },
+  "localtrain": {
+   "file": "localtrain.webp",
+   "frame": 128,
+   "frames": 16,
+   "zeroHeading": "east",
+   "direction": "ccw"
+  },
+  "plane": {
+   "file": "plane.webp",
+   "frame": 128,
+   "frames": 16,
+   "zeroHeading": "east",
+   "direction": "ccw"
+  },
+  "ferry": {
+   "file": "ferry.webp",
+   "frame": 128,
+   "frames": 16,
+   "zeroHeading": "east",
+   "direction": "ccw"
+  },
+  "bus": {
+   "file": "bus.webp",
+   "frame": 128,
+   "frames": 16,
+   "zeroHeading": "east",
+   "direction": "ccw"
+  }
+ },
+ "landmarks": {
+  "home": {
+   "file": "lm_home.webp",
+   "lat": null,
+   "lng": null,
+   "label": "Your base",
+   "stopName": null
+  },
+  "shuri": {
+   "file": "lm_shuri.webp",
+   "lat": 26.217,
+   "lng": 127.7195,
+   "label": "Shurijo Castle",
+   "stopName": "Shurijo Castle Park"
+  },
+  "shisa": {
+   "file": "lm_shisa.webp",
+   "lat": 26.3351,
+   "lng": 127.7994,
+   "label": "Shisa painting",
+   "stopName": "Paint a shisa guardian"
+  },
+  "whaleshark": {
+   "file": "lm_whaleshark.webp",
+   "lat": 26.69439,
+   "lng": 127.87794,
+   "label": "Churaumi Aquarium",
+   "stopName": "Okinawa Churaumi Aquarium"
+  },
+  "pineapple": {
+   "file": "lm_pineapple.webp",
+   "lat": 26.6165,
+   "lng": 127.9697,
+   "label": "Nago Pineapple Park",
+   "stopName": "Nago Pineapple Park"
+  },
+  "island": {
+   "file": "lm_island.webp",
+   "lat": 26.2289,
+   "lng": 127.3033,
+   "label": "Kerama Islands",
+   "stopName": "Zamami Island express boat"
+  },
+  "ferris": {
+   "file": "lm_ferris.webp",
+   "lat": 26.3137,
+   "lng": 127.7553,
+   "label": "American Village",
+   "stopName": "Sunset Beach"
+  },
+  "tokyotower": {
+   "file": "lm_tokyotower.webp",
+   "lat": 35.6586,
+   "lng": 139.7454,
+   "label": "Tokyo Tower",
+   "stopName": "Tokyo Tower"
+  },
+  "skytree": {
+   "file": "lm_skytree.webp",
+   "lat": 35.7101,
+   "lng": 139.8107,
+   "label": "Tokyo Skytree",
+   "stopName": "Tokyo Skytree"
+  },
+  "sensoji": {
+   "file": "lm_sensoji.webp",
+   "lat": 35.7147,
+   "lng": 139.7968,
+   "label": "Senso-ji",
+   "stopName": "Senso-ji and Nakamise"
+  },
+  "castleride": {
+   "file": "lm_castleride.webp",
+   "lat": 35.6328,
+   "lng": 139.8806,
+   "label": "Tokyo Disneyland",
+   "stopName": "Tokyo Disneyland"
+  },
+  "fuji": {
+   "file": "lm_fuji.webp",
+   "lat": 35.3606,
+   "lng": 138.7274,
+   "label": "Mt. Fuji",
+   "stopName": "Lake Kawaguchiko"
+  },
+  "buddha": {
+   "file": "lm_buddha.webp",
+   "lat": 35.3168,
+   "lng": 139.5357,
+   "label": "Kamakura Great Buddha",
+   "stopName": "Kamakura Great Buddha and Hase"
+  },
+  "osakacastle": {
+   "file": "lm_osakacastle.webp",
+   "lat": 34.6873,
+   "lng": 135.5262,
+   "label": "Osaka Castle",
+   "stopName": "Osaka Castle Museum"
+  },
+  "globe": {
+   "file": "lm_globe.webp",
+   "lat": 34.6654,
+   "lng": 135.4325,
+   "label": "Universal Studios Japan",
+   "stopName": "Universal Studios Japan"
+  },
+  "dotonbori": {
+   "file": "lm_dotonbori.webp",
+   "lat": 34.6691,
+   "lng": 135.5013,
+   "label": "Dotonbori",
+   "stopName": "Dotonbori after dark"
+  },
+  "torii": {
+   "file": "lm_torii.webp",
+   "lat": 34.96722,
+   "lng": 135.77278,
+   "label": "Fushimi Inari",
+   "stopName": "Fushimi Inari torii gates"
+  },
+  "kinkaku": {
+   "file": "lm_kinkaku.webp",
+   "lat": 35.0395,
+   "lng": 135.7285,
+   "label": "Kinkaku-ji",
+   "stopName": "Kinkaku-ji Golden Pavilion"
+  },
+  "bamboo": {
+   "file": "lm_bamboo.webp",
+   "lat": 35.017,
+   "lng": 135.6713,
+   "label": "Arashiyama bamboo",
+   "stopName": "Arashiyama bamboo grove"
+  },
+  "deer": {
+   "file": "lm_deer.webp",
+   "lat": 34.689,
+   "lng": 135.8398,
+   "label": "Nara deer",
+   "stopName": "Nara deer and Great Buddha"
+  },
+  "itsukushima": {
+   "file": "lm_itsukushima.webp",
+   "lat": 34.29583,
+   "lng": 132.31972,
+   "label": "Itsukushima torii",
+   "stopName": "Miyajima floating torii"
+  },
+  "nikko": {
+   "file": "lm_nikko.webp",
+   "lat": 36.75806,
+   "lng": 139.59896,
+   "label": "Nikko Toshogu",
+   "stopName": "Nikko Toshogu shrines"
+  },
+  "kegon": {
+   "file": "lm_kegon.webp",
+   "lat": 36.7378,
+   "lng": 139.5025,
+   "label": "Kegon Falls",
+   "stopName": null
+  },
+  "wisteria": {
+   "file": "lm_wisteria.webp",
+   "lat": 36.3141,
+   "lng": 139.52,
+   "label": "Ashikaga Flower Park",
+   "stopName": null
+  },
+  "gyoza": {
+   "file": "lm_gyoza.webp",
+   "lat": 36.5594,
+   "lng": 139.8985,
+   "label": "Utsunomiya gyoza",
+   "stopName": null
+  },
+  "hakone": {
+   "file": "lm_hakone.webp",
+   "lat": 35.2012,
+   "lng": 139.0255,
+   "label": "Lake Ashi, Hakone",
+   "stopName": "Hakone mountain loop"
+  },
+  "chureito": {
+   "file": "lm_chureito.webp",
+   "lat": 35.5013,
+   "lng": 138.8013,
+   "label": "Chureito Pagoda",
+   "stopName": "Chureito Pagoda and Fuji view"
+  },
+  "himeji": {
+   "file": "lm_himeji.webp",
+   "lat": 34.83944,
+   "lng": 134.69389,
+   "label": "Himeji Castle",
+   "stopName": "Himeji Castle"
+  },
+  "kurashiki": {
+   "file": "lm_kurashiki.webp",
+   "lat": 34.596,
+   "lng": 133.7717,
+   "label": "Kurashiki canal",
+   "stopName": null
+  },
+  "dome": {
+   "file": "lm_dome.webp",
+   "lat": 34.3955,
+   "lng": 132.4536,
+   "label": "Hiroshima Peace Memorial",
+   "stopName": "Hiroshima Peace Memorial"
+  },
+  "okonomiyaki": {
+   "file": "lm_okonomiyaki.webp",
+   "lat": 34.3916,
+   "lng": 132.4634,
+   "label": "Hiroshima okonomiyaki",
+   "stopName": null
+  },
+  "bunny": {
+   "file": "lm_bunny.webp",
+   "lat": 34.309,
+   "lng": 132.993,
+   "label": "Okunoshima rabbit island",
+   "stopName": null
+  }
+ },
+ "scenes": {
+  "Tochigi": "scene_tochigi.webp",
+  "Tokyo": "scene_tokyo.webp",
+  "Fuji": "scene_fuji.webp",
+  "Kyoto": "scene_kyoto.webp",
+  "Osaka": "scene_osaka.webp",
+  "Hiroshima": "scene_hiroshima.webp",
+  "Okinawa": "scene_okinawa.webp"
+ }
+}

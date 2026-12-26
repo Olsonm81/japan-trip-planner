@@ -1,0 +1,442 @@
+{
+ "airport": [
+  26.2062,
+  127.6508
+ ],
+ "towns": [
+  {
+   "key": "naha",
+   "name": "Naha",
+   "at": [
+    26.2148,
+    127.6785
+   ]
+  },
+  {
+   "key": "okinawa-city",
+   "name": "Okinawa City",
+   "at": [
+    26.3392,
+    127.8002
+   ]
+  },
+  {
+   "key": "chatan",
+   "name": "Chatan",
+   "at": [
+    26.3162,
+    127.7578
+   ]
+  },
+  {
+   "key": "yomitan",
+   "name": "Yomitan",
+   "at": [
+    26.396,
+    127.744
+   ]
+  },
+  {
+   "key": "onna",
+   "name": "Onna",
+   "at": [
+    26.497,
+    127.853
+   ]
+  },
+  {
+   "key": "nago",
+   "name": "Nago",
+   "at": [
+    26.592,
+    127.979
+   ]
+  }
+ ],
+ "meter": {
+  "start": 650,
+  "startMeters": 1650,
+  "step": 100,
+  "stepMeters": 350,
+  "since": "2026-08-24",
+  "traffic": 1.1,
+  "low": 0.85,
+  "high": 1.18,
+  "night": 1.2,
+  "nightHours": "10 pm to 5 am",
+  "seats": 4
+ },
+ "toll": {
+  "base": 150,
+  "perKm": 25.5
+ },
+ "walkKm": 0.9,
+ "boats": {
+  "17": {
+   "port": "Heshikiya Port",
+   "line": [
+    [
+     26.292,
+     127.925
+    ],
+    [
+     26.27,
+     127.937
+    ],
+    [
+     26.2553,
+     127.938
+    ]
+   ],
+   "minutes": 30,
+   "cost": 1240,
+   "at": [
+    26.3,
+    127.915
+   ],
+   "hours": 1.4
+  },
+  "18": {
+   "port": "Tomari Port",
+   "line": [
+    [
+     26.226,
+     127.665
+    ],
+    [
+     26.215,
+     127.55
+    ],
+    [
+     26.203,
+     127.4
+    ],
+    [
+     26.1975,
+     127.366
+    ]
+   ],
+   "minutes": 35,
+   "cost": 6370,
+   "at": [
+    26.2255,
+    127.6845
+   ],
+   "hours": 1.7
+  },
+  "24": {
+   "port": "Tomari Port",
+   "line": [
+    [
+     26.226,
+     127.665
+    ],
+    [
+     26.235,
+     127.55
+    ],
+    [
+     26.252,
+     127.42
+    ],
+    [
+     26.25,
+     127.345
+    ],
+    [
+     26.232,
+     127.315
+    ],
+    [
+     26.2275,
+     127.304
+    ]
+   ],
+   "minutes": null,
+   "cost": 7610,
+   "at": [
+    26.2255,
+    127.6845
+   ],
+   "hours": 2.2
+  },
+  "25": {
+   "port": "Tomari Port",
+   "line": [
+    [
+     26.226,
+     127.665
+    ],
+    [
+     26.235,
+     127.55
+    ],
+    [
+     26.252,
+     127.42
+    ],
+    [
+     26.25,
+     127.345
+    ],
+    [
+     26.225,
+     127.318
+    ],
+    [
+     26.21,
+     127.3
+    ],
+    [
+     26.1975,
+     127.2835
+    ]
+   ],
+   "minutes": 50,
+   "cost": 7610,
+   "at": [
+    26.2255,
+    127.6845
+   ],
+   "hours": 2.2
+  },
+  "26": {
+   "port": "Tomari Port",
+   "line": [
+    [
+     26.226,
+     127.665
+    ],
+    [
+     26.215,
+     127.55
+    ],
+    [
+     26.203,
+     127.4
+    ],
+    [
+     26.1975,
+     127.366
+    ]
+   ],
+   "minutes": 35,
+   "cost": 6370,
+   "at": [
+    26.2255,
+    127.6845
+   ],
+   "hours": 1.7
+  },
+  "27": {
+   "port": "Tomari Port",
+   "line": [
+    [
+     26.226,
+     127.665
+    ],
+    [
+     26.235,
+     127.55
+    ],
+    [
+     26.252,
+     127.42
+    ],
+    [
+     26.25,
+     127.345
+    ],
+    [
+     26.232,
+     127.315
+    ],
+    [
+     26.2275,
+     127.304
+    ]
+   ],
+   "minutes": null,
+   "cost": 7610,
+   "at": [
+    26.2255,
+    127.6845
+   ],
+   "hours": 2.2
+  },
+  "30": {
+   "port": "Tomari Port",
+   "line": [
+    [
+     26.226,
+     127.665
+    ],
+    [
+     26.195,
+     127.55
+    ],
+    [
+     26.163,
+     127.396
+    ]
+   ],
+   "minutes": null,
+   "cost": null,
+   "tour": true,
+   "at": [
+    26.2255,
+    127.6845
+   ],
+   "hours": 0
+  },
+  "37": {
+   "port": "Tomari Port",
+   "line": [
+    [
+     26.226,
+     127.665
+    ],
+    [
+     26.235,
+     127.55
+    ],
+    [
+     26.252,
+     127.42
+    ],
+    [
+     26.25,
+     127.345
+    ],
+    [
+     26.232,
+     127.315
+    ],
+    [
+     26.2275,
+     127.304
+    ]
+   ],
+   "minutes": null,
+   "cost": 7610,
+   "at": [
+    26.2255,
+    127.6845
+   ],
+   "hours": 2.2
+  },
+  "38": {
+   "port": "Tomari Port",
+   "line": [
+    [
+     26.226,
+     127.665
+    ],
+    [
+     26.235,
+     127.55
+    ],
+    [
+     26.252,
+     127.42
+    ],
+    [
+     26.25,
+     127.345
+    ],
+    [
+     26.225,
+     127.318
+    ],
+    [
+     26.21,
+     127.3
+    ],
+    [
+     26.1975,
+     127.2835
+    ]
+   ],
+   "minutes": 50,
+   "cost": 7610,
+   "at": [
+    26.2255,
+    127.6845
+   ],
+   "hours": 2.2
+  },
+  "125": {
+   "port": "Azama Port",
+   "line": [
+    [
+     26.176,
+     127.845
+    ],
+    [
+     26.165,
+     127.87
+    ],
+    [
+     26.158,
+     127.884
+    ]
+   ],
+   "minutes": 25,
+   "cost": null,
+   "at": [
+    26.179,
+    127.829
+   ],
+   "hours": 1.1
+  }
+ },
+ "notes": [
+  "Meter: ¥650 for the first 1.65 km, then ¥100 per 350 m, for a standard car on Okinawa main island since Aug 24, 2026.",
+  "We add 10 percent for slow traffic, then show 15 percent below to 18 percent above. That spread is our own choice, checked against Uber's published route averages: Okinawa City to Chatan ¥2,386 (6 km), Kitanakagusuku to the airport ¥8,242 (25 km), the airport to Kadena ¥9,446 (25 km), Tomigusuku to Motobu ¥28,090 (94 km). Those averages change.",
+  "Uber in Okinawa sends licensed taxis, and the fare follows the meter. Pickup fees vary by taxi company and are not included. Booking ahead adds a flat ¥700.",
+  "Night rides from 10 pm to 5 am usually cost about 20 percent more in Japan. We did not find the current Okinawa figure in an official source.",
+  "Distances and times come from a rough hand-made map of the main roads, not live directions. Tolls are our estimate, scaled from the published ¥1,610 cash toll from Naha to Kyoda."
+ ],
+ "sources": [
+  {
+   "label": "Ryukyu Shimpo, 2026 taxi fare change",
+   "url": "https://ryukyushimpo.jp/news/entry-5379112.html"
+  },
+  {
+   "label": "GO taxi, Okinawa fares",
+   "url": "https://go.goinc.jp/en/search/okinawa"
+  },
+  {
+   "label": "Uber Japan, booking ahead in Okinawa",
+   "url": "https://ryukyushimpo.jp/prtimes/entry-4495163.html"
+  },
+  {
+   "label": "Uber, Okinawa City to Chatan",
+   "url": "https://www.uber.com/global/ja/r/routes/okinawa-okinawa-jp-to-chatan-okinawa-jp"
+  },
+  {
+   "label": "Uber, Kitanakagusuku to the airport",
+   "url": "https://www.uber.com/global/ja/r/routes/kitanakagusuku-okinawa-jp-to-oka"
+  },
+  {
+   "label": "Uber, airport to Kadena",
+   "url": "https://www.uber.com/global/en/r/routes/oka-to-kadena-okinawa-jp"
+  },
+  {
+   "label": "Uber, Tomigusuku to Motobu",
+   "url": "https://www.uber.com/global/en/r/routes/tomigusuku-okinawa-jp-to-motobu-okinawa-jp"
+  },
+  {
+   "label": "NEXCO West, Okinawa Expressway tolls",
+   "url": "https://www.w-nexco.co.jp/etc/okinawa_ageageetc/"
+  },
+  {
+   "label": "Night taxi rates in Japan",
+   "url": "https://car-me.jp/taxi/articles/42360"
+  },
+  {
+   "label": "Visit Okinawa Japan, taxi fares from Naha Airport",
+   "url": "https://visitokinawajapan.com/?p=1852"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# Local tools and downloads
+tools/
+.cache/
+node_modules/
+# Personal trip setups and backups never belong in the repository
+*setup*.json
+*backup*.json
+private/
