@@ -1,7 +1,7 @@
 // One command: node build.mjs  ->  docs/Japan Trip Planner.html
 // Also writes the same page to docs/index.html for web hosting.
 // Reads whatever exists: stops_old.json (required), new_stops.json, route_stops.json, kayak_stops.json, patches.json, route_patches.json,
-// regions.json, trains.json, taxi.json, videos.json, hotels.json, assets/, photos/<id>.jpg, credits.json.
+// regions.json, trains.json, taxi.json, videos.json, hotels.json, mainland_hotels.json, assets/, photos/<id>.jpg, credits.json.
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createRequire} from 'node:module';
 const here=path.dirname(fileURLToPath(import.meta.url)),R=(...p)=>path.join(here,...p);
 const mod=fs.existsSync(R('node_modules/sharp'))?R('node_modules'):R('tools/node_modules');
@@ -76,7 +76,8 @@ if(trains&&trains.access){for(const id of Object.keys(trains.access))if(!byId.ha
   const miss=stops.filter(s=>s.region!=='Okinawa'&&!trains.access[s.id]).map(s=>s.id);if(miss.length)console.warn('WARNING no train data for',miss.join())}
 const drive=JSON.parse(read(R('src/drive.json')));
 const hotels=json('hotels.json',{areas:[],notes:[],sources:{}});
-const data={drive,hotels,rides,roads,trains,taxi,sprites,scenes,landmarks,stops,regions:json('regions.json',{}),videos,credits,thumbs,photos,geo:JSON.parse(read(R('src/japan.json'))),leafletLicence:read(path.join(LEAF,'leaflet-license.txt'))};
+const inns=json('mainland_hotels.json',{regions:{},notes:[],sources:{}});
+const data={drive,hotels,inns,rides,roads,trains,taxi,sprites,scenes,landmarks,stops,regions:json('regions.json',{}),videos,credits,thumbs,photos,geo:JSON.parse(read(R('src/japan.json'))),leafletLicence:read(path.join(LEAF,'leaflet-license.txt'))};
 // fonts
 const F=mod;
 const b64=b=>b.toString('base64');

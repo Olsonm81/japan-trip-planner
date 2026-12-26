@@ -1,6 +1,6 @@
 /* Tour: a friendly walkthrough. Load after motion.js; styles are in motion.css.
    Tour.start({steps?,onDone(finished)}) -> {stop}   Tour.stop()   Tour.seen()   Tour.reset()   Tour.steps
-   Rings the first VISIBLE [data-tour="split|heart|deck|filters|map|ride|plan|cars|votes|share|setup"]; a step without one (0.7 s) is dropped.
+   Rings the first VISIBLE [data-tour="split|heart|deck|filters|map|ride|plan|hotels|cars|votes|costs|share|setup"]; a step without one (0.7 s) is dropped.
    Step: {name,title,text,view,hand:'tap'|'drag'|'swipe',kind}. Open dialogs are closed when the tour starts.
    Tour.before(name,step) may return a promise; by default it calls App.go(step.view) when the target is not on screen.
    The app opens it on the first visit (if(!Tour.seen())Tour.start()) and from a help button. */
@@ -16,9 +16,11 @@ const STEPS=[
   {name:'map',view:'map',kind:'ferry',title:'See where everything is',text:'Each picture on the map is a place to go. Tap one to learn more. Pinch, or use plus and minus, to look closer.'},
   {name:'ride',view:'map',hand:'tap',kind:'car',title:'Check the ride and the price',text:'Tap here to see what it costs to reach each place by train or car. Open a place to see how long it takes.'},
   {name:'plan',view:'plan',kind:'shinkansen',title:'Your days, planned for you',text:'The places you heart are sorted into days here. Move anything you like, and check the total cost at the end.'},
+  {name:'hotels',view:'plan',hand:'tap',kind:'shinkansen',title:'Pick hotels city by city',text:'Open a city to compare areas and typical prices a night. What you choose goes into the total cost.'},
   {name:'cars',view:'plan',hand:'tap',kind:'car',title:'Uber or a rental car?',text:'This compares both for your Okinawa days. The guide below it shows how to drive there with a US license.'},
   {name:'votes',view:'family',kind:'localtrain',title:'Everyone gets a vote',text:'Tap your own name before you start, so your hearts count as yours. The favourites everyone shares rise to the top.'},
   {name:'share',view:'family',hand:'tap',kind:'plane',title:'Send your votes',text:'All done? Tap here and send your picks in a text message. The person collecting them adds your votes to theirs.'},
+  {name:'costs',view:'split',kind:'car',title:'Split what you spend',text:'Add what someone paid and see who owes whom. It also suggests who should pay for each ride.'},
   {name:'setup',kind:'bus',title:'Make it your own trip',text:'Set your dates, how many people are going and their names. You can keep a separate plan for each trip.'},
   {name:'finish',title:'You are ready to go',text:'Start by tapping a few hearts. Nothing gets booked, so you can change your mind as often as you like.',kind:'shinkansen'}];
 const vis=e=>{if(!e||!e.isConnected||e.closest('dialog:not([open]),[hidden]'))return false;const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(e).visibility!=='hidden'};

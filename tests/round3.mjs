@@ -3,7 +3,7 @@ import A from 'node:assert/strict';import {serve,launch,open,SIZES} from './lib.
 const S=await serve(),B=await launch();let n=0,fails=0;const ok=(c,m)=>{A(c,m);n++};
 const T=(p,f,a)=>p.evaluate(f,a),settle=p=>p.waitForTimeout(450),nav=(p,v)=>T(p,v=>App.go(v),v).then(()=>settle(p));
 const start=async(z,ids=[],o={},hash='',opt={})=>{const p=await open(B,z,opt);await p.goto(S.url+hash);await settle(p);if(hash)return p;await p.click('#w3');await T(p,([ids,o])=>{const s=TripPlanner.state;Object.assign(s,o);s.people[0].votes=Object.fromEntries(ids.map(i=>[i,'l']));s.sample=false;localStorage.setItem('japan-trip-planner-v2',JSON.stringify(TripPlanner.store))},[ids,o]);await p.reload();await settle(p);return p};
-const words=p=>p.locator('#plan').textContent();
+const words=p=>T(p,()=>{const c=document.querySelector('#plan').cloneNode(true);c.querySelectorAll('.inn').forEach(e=>e.remove());return c.textContent}); // the hotel choices name other towns
 const tests={
  async 'R01 R04 Hakone'(z){const p=await start(z,[148,149,79,85],{start:'2027-05-12'});await nav(p,'plan');const t=await words(p);ok(/to Odawara \(for Hakone\)/.test(t),'train to Odawara');ok(!/Kawaguchiko/.test(t),'no detour by Kawaguchiko');ok(!/Odawara to Hakone and back¥[1-9]/.test(t),'Freepass day has no second fare');return p},
  async 'R03 search box'(z){const p=await start(z);for(const w of [z[0],768,900,1024,1100]){if(w<z[0]&&z[0]<600)continue;await p.setViewportSize({width:w,height:z[1]});await settle(p);ok((await p.locator('#q').boundingBox()).width>=(w<600?120:180),'typing room at '+w);if(w>=768){const r=await T(p,()=>{const e=document.querySelector('.regs');return e.scrollWidth-e.clientWidth});ok(r<=1,'all regions visible at '+w+' '+r)}}return p},

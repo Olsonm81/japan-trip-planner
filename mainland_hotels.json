@@ -1,0 +1,1221 @@
+{
+ "checked": "Dec 26, 2026",
+ "sources": {
+  "utsu": {
+   "label": "Hotels.com, Utsunomiya, May average and January prices",
+   "url": "https://www.hoteles.com/en/de726105/hotels-utsunomiya-japan/"
+  },
+  "richmond": {
+   "label": "KAYAK, Richmond Hotel Utsunomiya and nearby",
+   "url": "https://www.kayak.com/Utsunomiya-Hotels-Richmond-Hotel-Utsunomiya-ekimae.2094406.ksp"
+  },
+  "tobu": {
+   "label": "Expedia, Utsunomiya Tobu Hotel Grande, rooms",
+   "url": "https://www.expedia.com/go/hotel/info/9622311"
+  },
+  "nikko": {
+   "label": "Hotels.com, Nikko, May average and January prices",
+   "url": "https://hoteles.com/de1648619/hoteles-nikko-japon/monthTab4"
+  },
+  "classic": {
+   "label": "Expedia, Nikko Station Hotel Classic, rooms",
+   "url": "https://expedia.com/Nikko-Hotels-Nikko-Station-Hotel-Classic.h8835218.Hotel-Information"
+  },
+  "fairfield": {
+   "label": "Expedia, Fairfield Tochigi Nikko, November 2026",
+   "url": "https://www.expedia.com/Nikko-Hotels-Fairfield-By-Marriott-Tochigi-Nikko.h64732385.Hotel-Information"
+  },
+  "kinu": {
+   "label": "KAYAK, Kinugawa Onsen Hotel, December 2026",
+   "url": "https://www.kayak.com/Nikko-Hotels-Kinugawa-Onsen-Hotel.159920.ksp"
+  },
+  "kinuroom": {
+   "label": "Expedia, Kinugawa Onsen Hotel, rooms and tax",
+   "url": "https://www.expedia.com/h6132434.Hotel-Information"
+  },
+  "sunshine": {
+   "label": "Hotels.com, Hotel Sunshine Kinugawa, rooms and tax",
+   "url": "https://www.hotels.com/h12248747.Hotel-Information"
+  },
+  "ueno": {
+   "label": "KAYAK, Ueno, October 2026",
+   "url": "https://www.kayak.com/Tokyo-Hotels_Ueno.N218977.21033.hotel.ksp"
+  },
+  "mimaru": {
+   "label": "Expedia, Mimaru Ueno Okachimachi, rooms",
+   "url": "https://www.expedia.com/Tokyo-Hotels-MIMARU-TOKYO-UENO-OKACHIMACHI.h37282837.Hotel-Information"
+  },
+  "shin": {
+   "label": "KAYAK, Shinjuku, October 2026",
+   "url": "https://www.kayak.com/Tokyo-Hotels_Shinjuku.N216854.21033.hotel.ksp"
+  },
+  "shinw": {
+   "label": "Hotels.com, Shinjuku Washington Hotel, rooms",
+   "url": "https://in.hotels.com/ho239916/shinjuku-washington-hotel-main-tokyo-japan"
+  },
+  "sunroute": {
+   "label": "Expedia, Hotel Sunroute Plaza Shinjuku, November 2026",
+   "url": "https://www.expedia.com/Tokyo-Hotels-Hotel-Sunroute-Plaza-Shinjuku.h1699407.Hotel-Information"
+  },
+  "ginza": {
+   "label": "KAYAK, Courtyard Tokyo Ginza and nearby, December 2026",
+   "url": "https://www.kayak.com/Tokyo-Hotels-Courtyard-by-Marriott-Tokyo-Ginza-Hotel.167863.ksp"
+  },
+  "gracery": {
+   "label": "Travelocity, Hotel Gracery Ginza, rooms",
+   "url": "https://www.travelocity.com/Tokyo-Hotels-Hotel-Gracery-Ginza.h1567318.Hotel-Information"
+  },
+  "yaeno": {
+   "label": "Trvlogue, a triple room near Tokyo Station, 2026",
+   "url": "https://www.trvlogue.com/en/yaeno-midori-tokyo-triple-room"
+  },
+  "bay": {
+   "label": "KAYAK, Hilton Tokyo Bay and nearby, October 2026",
+   "url": "https://www.kayak.com/Urayasu-Hotels-Hilton-Tokyo-Bay.191870.ksp"
+  },
+  "hiltonroom": {
+   "label": "Orbitz, Hilton Tokyo Bay, rooms",
+   "url": "https://orbitz.com/Tokyo-Hotels-Hilton-Tokyo-Bay.h181856.Hotel-Information"
+  },
+  "kawa": {
+   "label": "Hotels.com, Kawaguchiko, May average",
+   "url": "https://uk.hotels.com/ho584317"
+  },
+  "kawak": {
+   "label": "KAYAK, Kawaguchiko, October 2026",
+   "url": "https://www.kayak.co.uk/Fujikawaguchiko-Hotels.59420.hotel.ksp"
+  },
+  "fujiview": {
+   "label": "Expedia, Fuji View Hotel, October 2026",
+   "url": "https://www.expedia.com/Kofu-Hotels-Fuji-View-Hotel.h2333483.Hotel-Information"
+  },
+  "royalk": {
+   "label": "Expedia, Royal Hotel Kawaguchiko, rooms and tax",
+   "url": "https://www.expedia.com/go/hotel/info/9723686"
+  },
+  "hak": {
+   "label": "KAYAK, Hakone, October 2026",
+   "url": "https://www.kayak.com/Hakone-Hotels.43961.hotel.ksp"
+  },
+  "hakmay": {
+   "label": "Hotels.com, Hakone, May average",
+   "url": "https://www.hotels.com/ho580395/kinokuniya-yusenkan-hakone-japan"
+  },
+  "tenseien": {
+   "label": "Expedia, Tenseien, rooms and tax",
+   "url": "https://www.expedia.co.jp/en/Hakone-Hotels-Hakone-Yumoto-Onsen-Tenseien.h5626990.Hotel-Information"
+  },
+  "prince": {
+   "label": "Expedia, The Prince Hakone, rooms and tax",
+   "url": "https://www.expedia.com/go/hotel/info/1744081"
+  },
+  "oda": {
+   "label": "KAYAK, Odawara, January",
+   "url": "https://www.kayak.com/Odawara-Hotels.26194.hotel.ksp"
+  },
+  "odamay": {
+   "label": "Hotels.com, Odawara, May average",
+   "url": "https://es.hoteles.com/en/de728059/hotels-odawara-japan/monthTab0"
+  },
+  "odaterm": {
+   "label": "Expedia, Odawara Terminal Hotel, rooms",
+   "url": "https://www.expedia.com/Hakone-Hotels-ODAWARA-TERMINAL-HOTEL.h49241065.Hotel-Information"
+  },
+  "tax": {
+   "label": "Watabi, hotel taxes in Japan",
+   "url": "https://watabi.org/en/articles/japan-accommodation-tax-guide"
+  },
+  "wkyoto": {
+   "label": "KAYAK, Kyoto, October 2026",
+   "url": "https://www.kayak.com/Kyoto-Hotels.20339.hotel.ksp"
+  },
+  "wmitsui": {
+   "label": "KAYAK, Mitsui Garden Kyoto Station, October 2026",
+   "url": "https://www.kayak.com/Kyoto-Hotels-Mitsui-Garden-Hotel-Kyoto-Station.4726819.ksp"
+  },
+  "wmiyako": {
+   "label": "Expedia, Miyako Hotel Kyoto Hachijo, April 2026",
+   "url": "https://www.expedia.com/go/hotel/info/26999"
+  },
+  "wmiyakor": {
+   "label": "Rakuten Travel, Miyako Hotel Kyoto Hachijo rooms",
+   "url": "https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_kyoto/cty_kyoto_city/10123456795701"
+  },
+  "wgracery": {
+   "label": "Hotels.com, Hotel Gracery Kyoto Sanjo, May 6 to 7",
+   "url": "https://www.hotels.com/ho570546/"
+  },
+  "wkyototax": {
+   "label": "Kyoto City tourism, hotel tax from March 2026",
+   "url": "https://kyoto.travel/en/news/tax-change/"
+  },
+  "wnara": {
+   "label": "KAYAK, Nara, October 2026",
+   "url": "https://www.kayak.com/Nara-Hotels.46432.hotel.ksp"
+  },
+  "wnarahotel": {
+   "label": "KAYAK, Nara Hotel, October 2026",
+   "url": "https://www.kayak.com/Nara-Hotels-Nara-Hotel.13346.ksp"
+  },
+  "wnikko": {
+   "label": "Expedia, Hotel Nikko Nara rooms",
+   "url": "https://expedia.com/Nara-hotels-Hotel-Nikko-Nara.h1271416.Hotel-information"
+  },
+  "wtenpyo": {
+   "label": "Rakuten Travel, Hotel Tenpyo Naramachi, January 2027",
+   "url": "https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_nara_prefecture/cty_nara_city/10123456880969"
+  },
+  "wdoton": {
+   "label": "KAYAK, Dotonbori Hotel, monthly averages",
+   "url": "https://www.kayak.com/Osaka-Hotels-The-Dotonbori-Hotel.189183.ksp"
+  },
+  "wdotonroom": {
+   "label": "Expedia, Dotonbori Hotel rooms",
+   "url": "https://expedia.com/Osaka-Hotels-The-Dotonbori-Hotel.h2537459.Hotel-Information"
+  },
+  "woriental": {
+   "label": "Rakuten Travel, Namba Oriental Hotel, October 2026",
+   "url": "https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_osaka/cty_osaka_city/10123456861982"
+  },
+  "wkaraksa": {
+   "label": "Rakuten Travel, Karaksa Hotel Osaka Namba, January 2027",
+   "url": "https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_osaka/cty_osaka_city/10123456874558"
+  },
+  "wosakatax": {
+   "label": "Osaka tourism, hotel tax",
+   "url": "https://osaka-info.jp/en/information/to-tourist/news-lodging-tax/index.html"
+  },
+  "wshin": {
+   "label": "KAYAK, Hotel Shin Osaka",
+   "url": "https://www.kayak.com/Osaka-Hotels-Hotel-Shin-Osaka.132385.ksp"
+  },
+  "wumeda": {
+   "label": "KAYAK Canada, Umeda, January 2 to 3",
+   "url": "https://www.ca.kayak.com/Osaka-Hotels_Umeda.L177363.25901.hotel.ksp"
+  },
+  "wumedax": {
+   "label": "Expedia, Umeda, January 2027",
+   "url": "https://www.expedia.com/Umeda-Hotels.d6050891.Travel-Guide-Hotels"
+  },
+  "wrespire": {
+   "label": "Hotels.com, Hotel Hankyu Respire Osaka, November",
+   "url": "https://www.hotels.com/ho1149210464/hotel-hankyu-respire-osaka-osaka-japan/"
+  },
+  "wrespirer": {
+   "label": "Rakuten Travel, Hotel Hankyu Respire Osaka, November 2026",
+   "url": "https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_osaka/cty_osaka_city/10123456794775"
+  },
+  "wusj": {
+   "label": "KAYAK Canada, near Universal Studios, January 2 to 3",
+   "url": "https://www.ca.kayak.com/Osaka-Hotels_Universal-Studios-Japan.L18936.25901.hotel.ksp"
+  },
+  "wkeihan": {
+   "label": "KAYAK, Hotel Keihan Universal City, monthly averages",
+   "url": "https://www.kayak.com/Osaka-Hotels-Hotel-Keihan-Universal-City.621440.ksp"
+  },
+  "wtower": {
+   "label": "Hotels.com, Hotel Keihan Universal Tower rooms",
+   "url": "https://hotels.com/ho386864/hotel-keihan-universal-tower-osaka-japan"
+  },
+  "wkintetsu": {
+   "label": "Rakuten Travel, Hotel Kintetsu Universal City, January 2027",
+   "url": "https://travel.rakuten.com/idn/id-id/hotel_info_item/cnt_japan/sub_osaka/cty_osaka_city/10123456795829/"
+  },
+  "whiro": {
+   "label": "KAYAK, Hiroshima, October 2026",
+   "url": "https://www.kayak.com/Hiroshima-Hotels.13675.hotel.ksp"
+  },
+  "wgranvia": {
+   "label": "Hotels.com, Hotel Granvia Hiroshima rooms",
+   "url": "https://www.hoteles.com/en/ho161097/hotel-granvia-hiroshima-hiroshima-japan"
+  },
+  "wgranviar": {
+   "label": "Rakuten Travel, Hotel Granvia Hiroshima, January 2027",
+   "url": "https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_hiroshima_prefecture/cty_hiroshima_city/10123456796017"
+  },
+  "wmystays": {
+   "label": "Expedia, Hotel Mystays Hiroshima Peace Park rooms",
+   "url": "https://www.expedia.com/Hiroshima-Hotels-HOTEL-MYSTAYS-Hiroshima-Peace-Park.h68637975.Hotel-Information"
+  },
+  "wmitsuih": {
+   "label": "Travelocity, Mitsui Garden Hotel Hiroshima rooms",
+   "url": "https://www.travelocity.com/Hiroshima-Hotels-Mitsui-Garden-Hotel-Hiroshima.h3785625.Hotel-Information"
+  },
+  "whirotax": {
+   "label": "Sotetsu Fresa Inn, Hiroshima hotel tax from April 2026",
+   "url": "https://en.sotetsu-hotels.com/fresa-inn/hiroshima-ekimae/news/123457444/"
+  },
+  "wcoral": {
+   "label": "Miyajima Coral Hotel, room plans",
+   "url": "https://reserve.489ban.net/client/coral-hotel/4/plan/room/16887"
+  },
+  "wmakoto": {
+   "label": "Hotels.com, Miyajima Hotel Makoto, January 2027",
+   "url": "https://hotels.com/ho442543/miyajima-hotel-makoto-hatsukaichi-japan"
+  },
+  "wryokan": {
+   "label": "Expedia, Miyajima ryokan, November and December",
+   "url": "https://www.expedia.com/Miyajima-Ryokans.d6128228-aaRyokans.Travel-Guide-Accommodation"
+  }
+ },
+ "notes": [
+  "Prices are guesses for one room and 2 adults. Late May 2027 was mostly not on sale when we looked, so most come from October 2026 to January 2027.",
+  "January is a quiet month. Hotels marked January will likely cost more in May.",
+  "Rooms for 3 are the weakest part. Most prices we saw were for 2 guests in a room that sleeps 3, so search with 3 adults before you book.",
+  "Prices use ¥150 to the dollar. Other currencies were changed at rough rates. Some prices leave out tax and service.",
+  "Ryokan often include dinner and breakfast, but some pages did not say. Ask before you book.",
+  "We did not price Arashiyama or Gotemba. Hotel pins are not shown because we only know them roughly."
+ ],
+ "regions": {
+  "Tochigi": [
+   {
+    "key": "tochigi-utsunomiya",
+    "name": "Utsunomiya, by the station",
+    "short": "Utsunomiya",
+    "low": 6200,
+    "mid": 13200,
+    "high": 15600,
+    "triple": null,
+    "tripleNote": "One guest paid ¥62,100 for three in March 2026. That looks unusually high, so we left it out.",
+    "suits": "The cheapest base, on the bullet train, with gyoza dumplings nearby.",
+    "tax": "",
+    "src": [
+     "utsu",
+     "richmond",
+     "tobu"
+    ],
+    "find": "hotels near Utsunomiya Station",
+    "hotels": [
+     {
+      "key": "tobugrande",
+      "name": "Utsunomiya Tobu Hotel Grande",
+      "tier": "low",
+      "price": 4800,
+      "url": "https://www.hoteles.com/en/de726105/hotels-utsunomiya-japan/",
+      "seen": "Low January price. Expect more in May",
+      "family": true,
+      "familyNote": "One twin room has a sofa bed and sleeps 3"
+     },
+     {
+      "key": "richmondutsu",
+      "name": "Richmond Hotel Utsunomiya Ekimae",
+      "tier": "mid",
+      "price": 9600,
+      "url": "https://www.kayak.com/Utsunomiya-Hotels-Richmond-Hotel-Utsunomiya-ekimae.2094406.ksp",
+      "seen": "From-price with no date given",
+      "family": null
+     },
+     {
+      "key": "candeoutsu",
+      "name": "Candeo Hotels Utsunomiya",
+      "tier": "high",
+      "price": 12300,
+      "url": "https://www.kayak.com/Utsunomiya-Hotels-Richmond-Hotel-Utsunomiya-ekimae.2094406.ksp",
+      "seen": "From-price with no date given",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "tochigi-nikko",
+    "name": "Nikko town and shrines",
+    "short": "Nikko",
+    "low": 14000,
+    "mid": 23000,
+    "high": 38700,
+    "triple": null,
+    "tripleNote": "Nikko Station Hotel Classic has a triple room, but we saw no price for it.",
+    "suits": "Early starts at the shrines before the day visitors arrive.",
+    "tax": "Hot spring tax of ¥150 per person per night.",
+    "src": [
+     "nikko",
+     "classic",
+     "fairfield"
+    ],
+    "find": "hotels near Tobu Nikko Station",
+    "hotels": [
+     {
+      "key": "nikkoclassic",
+      "name": "Nikko Station Hotel Classic",
+      "tier": "low",
+      "price": 14000,
+      "url": "https://hoteles.com/de1648619/hoteles-nikko-japon/monthTab4",
+      "seen": "Low January price. Expect more in May",
+      "family": true,
+      "familyNote": "The triple room has 3 beds"
+     },
+     {
+      "key": "fairfieldnikko",
+      "name": "Fairfield by Marriott Tochigi Nikko",
+      "tier": "mid",
+      "price": 23000,
+      "url": "https://www.expedia.com/Nikko-Hotels-Fairfield-By-Marriott-Tochigi-Nikko.h64732385.Hotel-Information",
+      "seen": "Seen for November 23, tax included",
+      "family": null
+     },
+     {
+      "key": "hoshinoyado",
+      "name": "Nikko Hoshinoyado",
+      "tier": "high",
+      "price": 26400,
+      "url": "https://hoteles.com/de1648619/hoteles-nikko-japon/monthTab4",
+      "seen": "Low January price. Expect more in May",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "tochigi-kinugawa",
+    "name": "Kinugawa Onsen",
+    "short": "Kinugawa",
+    "low": 16800,
+    "mid": 40400,
+    "high": 63900,
+    "triple": null,
+    "tripleNote": "Large tatami rooms sleep 3 to 5, but we saw no price for three. Ryokan usually charge per person.",
+    "suits": "A hot spring night with dinner, river views and tatami rooms.",
+    "tax": "Hot spring tax of ¥150 per person per night.",
+    "src": [
+     "kinu",
+     "kinuroom",
+     "sunshine",
+     "nikko"
+    ],
+    "find": "Kinugawa Onsen ryokan",
+    "hotels": [
+     {
+      "key": "sunshinekinu",
+      "name": "Hotel Sunshine Kinugawa",
+      "tier": "low",
+      "price": 16800,
+      "url": "https://www.hotels.com/h12248747.Hotel-Information",
+      "seen": "Low January price. Expect more in May",
+      "family": true,
+      "familyNote": "The family room sleeps 3"
+     },
+     {
+      "key": "kinuonsenhotel",
+      "name": "Kinugawa Onsen Hotel",
+      "tier": "mid",
+      "price": 40400,
+      "url": "https://www.kayak.com/Nikko-Hotels-Kinugawa-Onsen-Hotel.159920.ksp",
+      "seen": "December weeknight average for 2 adults. The rooms we saw come with dinner, so check meals",
+      "family": true,
+      "familyNote": "The tatami rooms sleep 5"
+     },
+     {
+      "key": "kaikinugawa",
+      "name": "Hoshino Resorts KAI Kinugawa",
+      "tier": "high",
+      "price": 63900,
+      "url": "https://hoteles.com/de1648619/hoteles-nikko-japon/monthTab4",
+      "seen": "Seen for January, for 2 adults. Check which meals are included",
+      "family": null
+     }
+    ]
+   }
+  ],
+  "Tokyo": [
+   {
+    "key": "tokyo-ueno",
+    "name": "Asakusa and Ueno",
+    "short": "Ueno",
+    "low": 13500,
+    "mid": 18000,
+    "high": 31200,
+    "triple": 54800,
+    "tripleNote": "Seen for a Mimaru apartment that sleeps 4, priced for 2 adults. Three may cost more.",
+    "suits": "Good value, temples and markets, and trains to Nikko and Narita.",
+    "tax": "From April 2027 Tokyo adds 3% of the room price. Rooms under ¥13,000 per person are free of it.",
+    "src": [
+     "ueno",
+     "mimaru",
+     "tax"
+    ],
+    "find": "hotels in Ueno Asakusa Tokyo",
+    "hotels": [
+     {
+      "key": "apaueno",
+      "name": "APA Hotel Ueno Ekiminami",
+      "tier": "low",
+      "price": 13500,
+      "url": "https://www.kayak.com/Tokyo-Hotels_Ueno.N218977.21033.hotel.ksp",
+      "seen": "Lowest price on an October page. It was ¥20,300 on a Saturday",
+      "family": null
+     },
+     {
+      "key": "dormyueno",
+      "name": "Dormy Inn Ueno Okachimachi",
+      "tier": "mid",
+      "price": 27000,
+      "url": "https://www.kayak.com/Tokyo-Hotels_Ueno.N218977.21033.hotel.ksp",
+      "seen": "From-price for a Saturday in October",
+      "family": null
+     },
+     {
+      "key": "mimaruueno",
+      "name": "Mimaru Tokyo Ueno Okachimachi",
+      "tier": "high",
+      "price": 54800,
+      "url": "https://www.kayak.com/Tokyo-Hotels_Ueno.N218977.21033.hotel.ksp",
+      "seen": "Seen in October, for a whole apartment",
+      "family": true,
+      "familyNote": "The family apartment sleeps 4"
+     }
+    ]
+   },
+   {
+    "key": "tokyo-shinjuku",
+    "name": "Shinjuku",
+    "short": "Shinjuku",
+    "low": 15500,
+    "mid": 25900,
+    "high": 40100,
+    "triple": 36200,
+    "tripleNote": "Sunroute Plaza from ¥36,200 on an October Saturday, priced for 2 adults. Its triple may cost more.",
+    "suits": "Nightlife, food, and direct trains and buses toward Fuji and Hakone.",
+    "tax": "From April 2027 Tokyo adds 3% of the room price. Rooms under ¥13,000 per person are free of it.",
+    "src": [
+     "shin",
+     "shinw",
+     "sunroute",
+     "tax"
+    ],
+    "find": "hotels near Shinjuku Station",
+    "hotels": [
+     {
+      "key": "washington",
+      "name": "Shinjuku Washington Hotel Main",
+      "tier": "low",
+      "price": 15500,
+      "url": "https://www.kayak.com/Tokyo-Hotels_Shinjuku.N216854.21033.hotel.ksp",
+      "seen": "Lowest price on an October page. It was ¥29,300 on a Saturday",
+      "family": true,
+      "familyNote": "The triple room has 3 beds"
+     },
+     {
+      "key": "sunrouteplaza",
+      "name": "Hotel Sunroute Plaza Shinjuku",
+      "tier": "mid",
+      "price": 32400,
+      "url": "https://www.expedia.com/Tokyo-Hotels-Hotel-Sunroute-Plaza-Shinjuku.h1699407.Hotel-Information",
+      "seen": "Seen for November 23, tax included",
+      "family": true,
+      "familyNote": "The triple room sleeps up to 5"
+     },
+     {
+      "key": "shinjukuprince",
+      "name": "Shinjuku Prince Hotel",
+      "tier": "high",
+      "price": 40100,
+      "url": "https://www.kayak.com/Tokyo-Hotels_Shinjuku.N216854.21033.hotel.ksp",
+      "seen": "From-price for a Saturday in October",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "tokyo-ginza",
+    "name": "Ginza and Tokyo Station",
+    "short": "Ginza",
+    "low": 15200,
+    "mid": 29900,
+    "high": 52200,
+    "triple": 40500,
+    "tripleNote": "One traveller paid about ¥40,500 for a triple room near Tokyo Station in 2026.",
+    "suits": "Easy bullet train days, calm streets, shops and good food.",
+    "tax": "From April 2027 Tokyo adds 3% of the room price. Rooms under ¥13,000 per person are free of it.",
+    "src": [
+     "ginza",
+     "gracery",
+     "yaeno",
+     "tax"
+    ],
+    "find": "hotels in Ginza Tokyo",
+    "hotels": [
+     {
+      "key": "graceryginza",
+      "name": "Hotel Gracery Ginza",
+      "tier": "low",
+      "price": 15200,
+      "url": "https://www.travelocity.com/Tokyo-Hotels-Hotel-Gracery-Ginza.h1567318.Hotel-Information",
+      "seen": "Low January price. Expect more in May",
+      "family": true,
+      "familyNote": "The triple room has 3 beds"
+     },
+     {
+      "key": "royalparkginza",
+      "name": "The Royal Park Hotel Ginza 6-Chome",
+      "tier": "mid",
+      "price": 24200,
+      "url": "https://www.kayak.com/Tokyo-Hotels-Courtyard-by-Marriott-Tokyo-Ginza-Hotel.167863.ksp",
+      "seen": "From-price on a December page, no date given",
+      "family": null
+     },
+     {
+      "key": "acginza",
+      "name": "AC Hotel Tokyo Ginza",
+      "tier": "high",
+      "price": 52200,
+      "url": "https://www.kayak.com/Tokyo-Hotels-Courtyard-by-Marriott-Tokyo-Ginza-Hotel.167863.ksp",
+      "seen": "From-price on a December page, no date given",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "tokyo-maihama",
+    "name": "Tokyo Bay, by Disney",
+    "short": "Maihama",
+    "low": 13700,
+    "mid": 27600,
+    "high": 42200,
+    "triple": 42200,
+    "tripleNote": "Park view rooms at the Hilton sleep 3. This is its average price for 2 adults, so three may cost more.",
+    "suits": "Disney days. It is a longer ride to the rest of Tokyo.",
+    "tax": "It is in Chiba, so the Tokyo hotel tax does not apply.",
+    "src": [
+     "bay",
+     "hiltonroom"
+    ],
+    "find": "hotels near Tokyo Disney Resort Maihama",
+    "hotels": [
+     {
+      "key": "hiyori",
+      "name": "Hiyori Hotel Maihama",
+      "tier": "low",
+      "price": 16100,
+      "url": "https://www.kayak.com/Urayasu-Hotels-Hilton-Tokyo-Bay.191870.ksp",
+      "seen": "From-price on an October page, no date given",
+      "family": null
+     },
+     {
+      "key": "sheratonbay",
+      "name": "Sheraton Grande Tokyo Bay",
+      "tier": "mid",
+      "price": 27600,
+      "url": "https://www.kayak.com/Urayasu-Hotels-Hilton-Tokyo-Bay.191870.ksp",
+      "seen": "From-price on an October page, no date given",
+      "family": null
+     },
+     {
+      "key": "hiltonbay",
+      "name": "Hilton Tokyo Bay",
+      "tier": "high",
+      "price": 42200,
+      "url": "https://www.kayak.com/Urayasu-Hotels-Hilton-Tokyo-Bay.191870.ksp",
+      "seen": "Weeknight average in October. January starts at ¥18,500",
+      "family": true,
+      "familyNote": "Park view rooms sleep 3, ocean view rooms sleep 4"
+     }
+    ]
+   }
+  ],
+  "Fuji": [
+   {
+    "key": "fuji-kawaguchiko",
+    "name": "Kawaguchiko, by the lake",
+    "short": "Kawaguchiko",
+    "low": 21900,
+    "mid": 42500,
+    "high": 78200,
+    "triple": 50900,
+    "tripleNote": "Fuji View Hotel twin rooms sleep 3. This is its price for 2 adults, so three may cost more.",
+    "suits": "The best Mount Fuji views, right by the lake.",
+    "tax": "From April 2027, ¥200 per person per night. Hotels with hot springs also add ¥150 per person.",
+    "src": [
+     "kawa",
+     "kawak",
+     "fujiview",
+     "royalk",
+     "tax"
+    ],
+    "find": "hotels Lake Kawaguchiko",
+    "hotels": [
+     {
+      "key": "royalkawa",
+      "name": "Royal Hotel Kawaguchiko",
+      "tier": "low",
+      "price": 21900,
+      "url": "https://www.kayak.co.uk/Fujikawaguchiko-Hotels.59420.hotel.ksp",
+      "seen": "From-price for a Saturday in October. January starts at ¥11,900",
+      "family": true,
+      "familyNote": "Tatami rooms sleep up to 6"
+     },
+     {
+      "key": "fujiview",
+      "name": "Fuji View Hotel",
+      "tier": "mid",
+      "price": 50900,
+      "url": "https://www.expedia.com/Kofu-Hotels-Fuji-View-Hotel.h2333483.Hotel-Information",
+      "seen": "Seen for October 26, tax included",
+      "family": true,
+      "familyNote": "Moderate rooms sleep 3"
+     },
+     {
+      "key": "lavista",
+      "name": "La Vista Fuji-Kawaguchiko",
+      "tier": "high",
+      "price": 78200,
+      "url": "https://www.kayak.co.uk/Fujikawaguchiko-Hotels.59420.hotel.ksp",
+      "seen": "From-price for a Saturday in October. A lower ¥52,100 was also shown",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "fuji-hakone",
+    "name": "Hakone",
+    "short": "Hakone",
+    "low": 35900,
+    "mid": 52700,
+    "high": 75000,
+    "triple": 52700,
+    "tripleNote": "Twin rooms at The Prince Hakone sleep 3. This is its price for 2 adults, so three may cost more.",
+    "suits": "Hot springs, the lake cruise and mountain rides.",
+    "tax": "Hot spring tax of ¥150 per person per night.",
+    "src": [
+     "hak",
+     "hakmay",
+     "tenseien",
+     "prince",
+     "tax"
+    ],
+    "find": "Hakone onsen hotels",
+    "hotels": [
+     {
+      "key": "tenseien",
+      "name": "Hakone Yumoto Onsen Tenseien",
+      "tier": "low",
+      "price": 41300,
+      "url": "https://www.kayak.com/Hakone-Hotels.43961.hotel.ksp",
+      "seen": "From-price for a Saturday in October. January starts at ¥33,900. Check which meals are included",
+      "family": true,
+      "familyNote": "Tatami and bed rooms sleep 5 or more"
+     },
+     {
+      "key": "princehakone",
+      "name": "The Prince Hakone Lake Ashinoko",
+      "tier": "mid",
+      "price": 52700,
+      "url": "https://www.kayak.com/Hakone-Hotels.43961.hotel.ksp",
+      "seen": "From-price for a Saturday in October",
+      "family": true,
+      "familyNote": "The twin rooms sleep 3"
+     },
+     {
+      "key": "kajikaso",
+      "name": "Hotel Kajikaso",
+      "tier": "high",
+      "price": 75000,
+      "url": "https://www.kayak.com/Hakone-Hotels.43961.hotel.ksp",
+      "seen": "From-price for a Saturday in October. Check which meals are included",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "fuji-odawara",
+    "name": "Odawara, by the station",
+    "short": "Odawara",
+    "low": 12800,
+    "mid": 20600,
+    "high": 30700,
+    "triple": null,
+    "tripleNote": "Odawara Terminal Hotel has triple rooms, but we saw no price for them.",
+    "suits": "The cheaper base for Hakone, on the bullet train, with a castle.",
+    "tax": "No city hotel tax found.",
+    "src": [
+     "oda",
+     "odamay",
+     "odaterm"
+    ],
+    "find": "hotels near Odawara Station",
+    "hotels": [
+     {
+      "key": "toyokooda",
+      "name": "Toyoko Inn Odawara Station East",
+      "tier": "low",
+      "price": 12800,
+      "url": "https://www.kayak.com/Odawara-Hotels.26194.hotel.ksp",
+      "seen": "From-price for January 2",
+      "family": null
+     },
+     {
+      "key": "odaterminal",
+      "name": "Odawara Terminal Hotel",
+      "tier": "mid",
+      "price": 16200,
+      "url": "https://www.expedia.com/Hakone-Hotels-ODAWARA-TERMINAL-HOTEL.h49241065.Hotel-Information",
+      "seen": "Low January price, tax included",
+      "family": true,
+      "familyNote": "The triple rooms sleep 3"
+     },
+     {
+      "key": "viewodawara",
+      "name": "The View Odawara Shiro-no-Mieru Hotel",
+      "tier": "high",
+      "price": 20600,
+      "url": "https://www.kayak.com/Odawara-Hotels.26194.hotel.ksp",
+      "seen": "From-price for January 2",
+      "family": null
+     }
+    ]
+   }
+  ],
+  "Kyoto": [
+   {
+    "key": "kyoto-station",
+    "name": "Kyoto Station",
+    "short": "Kyoto Station",
+    "low": 13500,
+    "mid": 22500,
+    "high": 45000,
+    "triple": 37400,
+    "tripleNote": "Miyako Hachijo had a twin that holds 3 for about $249. A third guest may cost more.",
+    "suits": "Easy trains to Osaka, Nara and Hiroshima, and less dragging of bags.",
+    "tax": "Kyoto tax per person per night since March 2026: ¥200 under ¥6,000, ¥400 up to ¥19,999, ¥1,000 up to ¥49,999. It goes by each person's share of the room price.",
+    "src": [
+     "wkyoto",
+     "wmitsui",
+     "wmiyako",
+     "wmiyakor",
+     "wkyototax"
+    ],
+    "find": "Kyoto Station",
+    "hotels": [
+     {
+      "key": "mitsuikyoto",
+      "name": "Mitsui Garden Hotel Kyoto Station",
+      "tier": "low",
+      "price": 13700,
+      "url": "https://www.kayak.com/Kyoto-Hotels-Mitsui-Garden-Hotel-Kyoto-Station.4726819.ksp",
+      "seen": "Seen for late October. April averages were about three times as much",
+      "family": null
+     },
+     {
+      "key": "miyakohachijo",
+      "name": "Miyako Hotel Kyoto Hachijo",
+      "tier": "mid",
+      "price": 22600,
+      "url": "https://www.expedia.com/go/hotel/info/26999",
+      "seen": "Middle of an April 2026 price and an October price",
+      "family": true,
+      "familyNote": "The triple room sleeps 3"
+     },
+     {
+      "key": "granviakyoto",
+      "name": "Hotel Granvia Kyoto",
+      "tier": "high",
+      "price": 45300,
+      "url": "https://www.kayak.com/Kyoto-Hotels.20339.hotel.ksp",
+      "seen": "From-price seen for a Saturday in October",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "kyoto-gion",
+    "name": "Gion and Kawaramachi",
+    "short": "Gion",
+    "low": 14000,
+    "mid": 25000,
+    "high": 50000,
+    "triple": null,
+    "tripleNote": "Hotel Gracery has a triple room, but we saw no price for it.",
+    "suits": "Old streets, food and evening walks, all on foot.",
+    "tax": "Kyoto tax per person per night since March 2026: ¥200 under ¥6,000, ¥400 up to ¥19,999, ¥1,000 up to ¥49,999. It goes by each person's share of the room price.",
+    "src": [
+     "wgracery",
+     "wkyoto",
+     "wkyototax"
+    ],
+    "find": "Gion Kawaramachi Kyoto",
+    "hotels": [
+     {
+      "key": "graceryky",
+      "name": "Hotel Gracery Kyoto Sanjo",
+      "tier": "low",
+      "price": 14000,
+      "url": "https://www.hotels.com/ho570546/",
+      "seen": "Seen for May 6 to 7, year not shown. A Saturday in October was about ¥27,000",
+      "family": true,
+      "familyNote": "The triple room sleeps 3"
+     },
+     {
+      "key": "forzakyoto",
+      "name": "Hotel Forza Kyoto Shijo Kawaramachi",
+      "tier": "mid",
+      "price": 31700,
+      "url": "https://www.kayak.com/Kyoto-Hotels.20339.hotel.ksp",
+      "seen": "From-price seen for a Saturday in October, so on the high side",
+      "family": null
+     },
+     {
+      "key": "crosskyoto",
+      "name": "Cross Hotel Kyoto",
+      "tier": "high",
+      "price": 50400,
+      "url": "https://www.kayak.com/Kyoto-Hotels.20339.hotel.ksp",
+      "seen": "From-price seen for a Saturday in October. January was about ¥16,000",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "kyoto-nara",
+    "name": "Nara",
+    "short": "Nara",
+    "low": 14000,
+    "mid": 23000,
+    "high": 43500,
+    "triple": 41500,
+    "tripleNote": "Hotel Tenpyo Naramachi had a triple with 3 beds for about $277 in January, priced for 2 guests.",
+    "suits": "Quiet evenings near the deer park, about an hour from Kyoto or Osaka.",
+    "tax": "",
+    "src": [
+     "wnara",
+     "wnarahotel",
+     "wnikko",
+     "wtenpyo"
+    ],
+    "find": "Nara Station",
+    "hotels": [
+     {
+      "key": "comfortnara",
+      "name": "Comfort Hotel Nara",
+      "tier": "low",
+      "price": 14100,
+      "url": "https://www.kayak.com/Nara-Hotels.46432.hotel.ksp",
+      "seen": "From-price seen for a Saturday in October",
+      "family": null
+     },
+     {
+      "key": "nikkonara",
+      "name": "Hotel Nikko Nara",
+      "tier": "mid",
+      "price": 23000,
+      "url": "https://www.kayak.com/Nara-Hotels.46432.hotel.ksp",
+      "seen": "From-price seen for a Saturday in October",
+      "family": true,
+      "familyNote": "The Large Twin can be booked for 3 or 4 people"
+     },
+     {
+      "key": "narahotel",
+      "name": "Nara Hotel",
+      "tier": "high",
+      "price": 43700,
+      "url": "https://www.kayak.com/Nara-Hotels-Nara-Hotel.13346.ksp",
+      "seen": "Seen for a Monday in October. Sites ranged widely",
+      "family": null
+     }
+    ]
+   }
+  ],
+  "Osaka": [
+   {
+    "key": "osaka-namba",
+    "name": "Namba and Dotonbori",
+    "short": "Namba",
+    "low": 13500,
+    "mid": 21000,
+    "high": 31000,
+    "triple": 32800,
+    "tripleNote": "Middle of a January room for 3 at Karaksa and an October triple at Namba Oriental, both priced for 2 guests.",
+    "suits": "Street food, neon lights and late nights, with a direct train to Kansai Airport.",
+    "tax": "Osaka tax per person per night: none under ¥5,000, ¥200 up to ¥14,999, ¥400 up to ¥19,999, then ¥500.",
+    "src": [
+     "wdoton",
+     "wdotonroom",
+     "woriental",
+     "wkaraksa",
+     "wosakatax"
+    ],
+    "find": "Namba Dotonbori Osaka",
+    "hotels": [
+     {
+      "key": "vesselnamba",
+      "name": "Vessel Inn Namba",
+      "tier": "low",
+      "price": 14100,
+      "url": "https://www.kayak.com/Osaka-Hotels-The-Dotonbori-Hotel.189183.ksp",
+      "seen": "From-price seen in October",
+      "family": null
+     },
+     {
+      "key": "dotonborih",
+      "name": "Dotonbori Hotel",
+      "tier": "mid",
+      "price": 21200,
+      "url": "https://www.kayak.com/Osaka-Hotels-The-Dotonbori-Hotel.189183.ksp",
+      "seen": "Its October average, its dearest month. August was about ¥14,000",
+      "family": true,
+      "familyNote": "The triple room has 3 beds"
+     },
+     {
+      "key": "nambaoriental",
+      "name": "Namba Oriental Hotel",
+      "tier": "high",
+      "price": 30800,
+      "url": "https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_osaka/cty_osaka_city/10123456861982",
+      "seen": "A twin room seen for late October",
+      "family": true,
+      "familyNote": "The Deluxe Triple has 3 beds and an extra bed"
+     }
+    ]
+   },
+   {
+    "key": "osaka-umeda",
+    "name": "Umeda and Shin-Osaka",
+    "short": "Umeda",
+    "low": 10000,
+    "mid": 24000,
+    "high": 35000,
+    "triple": 34600,
+    "tripleNote": "Hankyu Respire had a twin that holds 2 to 4 for about $230 in November, priced for 2 guests.",
+    "suits": "Shopping, big stations and the bullet train from Shin-Osaka.",
+    "tax": "Osaka tax per person per night: none under ¥5,000, ¥200 up to ¥14,999, ¥400 up to ¥19,999, then ¥500.",
+    "src": [
+     "wshin",
+     "wumeda",
+     "wumedax",
+     "wrespire",
+     "wrespirer",
+     "wosakatax"
+    ],
+    "find": "Umeda Osaka",
+    "hotels": [
+     {
+      "key": "shinosaka",
+      "name": "Hotel Shin Osaka",
+      "tier": "low",
+      "price": 9900,
+      "url": "https://www.kayak.com/Osaka-Hotels-Hotel-Shin-Osaka.132385.ksp",
+      "seen": "Its weeknight average. Weekends were about ¥14,100, dates not shown",
+      "family": null
+     },
+     {
+      "key": "respireosaka",
+      "name": "Hotel Hankyu Respire Osaka",
+      "tier": "mid",
+      "price": 24100,
+      "url": "https://www.hotels.com/ho1149210464/hotel-hankyu-respire-osaka-osaka-japan/",
+      "seen": "Middle of two November prices from different sites",
+      "family": true,
+      "familyNote": "The triple rooms have 3 beds"
+     },
+     {
+      "key": "hiltonosaka",
+      "name": "Hilton Osaka",
+      "tier": "high",
+      "price": 34900,
+      "url": "https://www.expedia.com/Umeda-Hotels.d6050891.Travel-Guide-Hotels",
+      "seen": "Weak guide: middle of two January prices, one changed from Canadian dollars",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "osaka-universal",
+    "name": "Universal City and the Bay",
+    "short": "Universal City",
+    "low": 13000,
+    "mid": 23000,
+    "high": 27500,
+    "triple": 25000,
+    "tripleNote": "Kintetsu had a twin that holds 3 for about ¥25,000 in January, priced for 2 guests and changed from rupiah.",
+    "suits": "Families spending a full day at Universal Studios.",
+    "tax": "Osaka tax per person per night: none under ¥5,000, ¥200 up to ¥14,999, ¥400 up to ¥19,999, then ¥500.",
+    "src": [
+     "wusj",
+     "wkeihan",
+     "wtower",
+     "wkintetsu",
+     "wosakatax"
+    ],
+    "find": "Universal City Osaka",
+    "hotels": [
+     {
+      "key": "lagentbay",
+      "name": "La'gent Hotel Osaka Bay",
+      "tier": "low",
+      "price": 12900,
+      "url": "https://www.ca.kayak.com/Osaka-Hotels_Universal-Studios-Japan.L18936.25901.hotel.ksp",
+      "seen": "Seen for January 2 to 3, changed from Canadian dollars",
+      "family": null
+     },
+     {
+      "key": "keihancity",
+      "name": "Hotel Keihan Universal City",
+      "tier": "mid",
+      "price": 23000,
+      "url": "https://www.kayak.com/Osaka-Hotels-Hotel-Keihan-Universal-City.621440.ksp",
+      "seen": "Middle of its June and October averages",
+      "family": null
+     },
+     {
+      "key": "keihantower",
+      "name": "Hotel Keihan Universal Tower",
+      "tier": "high",
+      "price": 27400,
+      "url": "https://www.ca.kayak.com/Osaka-Hotels_Universal-Studios-Japan.L18936.25901.hotel.ksp",
+      "seen": "Seen for January 2 to 3, changed from Canadian dollars",
+      "family": true,
+      "familyNote": "The triple rooms have beds for 3"
+     }
+    ]
+   }
+  ],
+  "Hiroshima": [
+   {
+    "key": "hiroshima-station",
+    "name": "Hiroshima Station",
+    "short": "Hiroshima Station",
+    "low": 14000,
+    "mid": 20000,
+    "high": 30000,
+    "triple": 33000,
+    "tripleNote": "Granvia had a twin that holds 3 for about $220 in January, priced for 2 guests.",
+    "suits": "The bullet train, short stays and an easy trip to Miyajima.",
+    "tax": "Hiroshima tax since April 2026: ¥200 per person per night when each person's share is ¥6,000 or more.",
+    "src": [
+     "whiro",
+     "wgranvia",
+     "wgranviar",
+     "whirotax"
+    ],
+    "find": "Hiroshima Station",
+    "hotels": [
+     {
+      "key": "viainhiro",
+      "name": "Via Inn Prime Hiroshima Shinkansenguchi",
+      "tier": "low",
+      "price": 14400,
+      "url": "https://www.kayak.com/Hiroshima-Hotels.13675.hotel.ksp",
+      "seen": "From-price seen for early October",
+      "family": null
+     },
+     {
+      "key": "granviahiro",
+      "name": "Hotel Granvia Hiroshima",
+      "tier": "mid",
+      "price": 20000,
+      "url": "https://www.kayak.com/Hiroshima-Hotels.13675.hotel.ksp",
+      "seen": "Middle of its lowest price, undated, and an October price",
+      "family": true,
+      "familyNote": "A twin with an extra bed has 3 beds"
+     },
+     {
+      "key": "southgate",
+      "name": "Hotel Granvia Hiroshima South Gate",
+      "tier": "high",
+      "price": 30200,
+      "url": "https://www.kayak.com/Hiroshima-Hotels.13675.hotel.ksp",
+      "seen": "From-price seen for early October",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "hiroshima-peace",
+    "name": "Peace Park and Hondori",
+    "short": "Peace Park",
+    "low": 12500,
+    "mid": 16700,
+    "high": 30000,
+    "triple": null,
+    "tripleNote": "Mystays and Mitsui Garden have rooms for 3, but we saw no price for them.",
+    "suits": "Peace Park, food and shops on foot, with trams to the rest.",
+    "tax": "Hiroshima tax since April 2026: ¥200 per person per night when each person's share is ¥6,000 or more.",
+    "src": [
+     "whiro",
+     "wmystays",
+     "wmitsuih",
+     "whirotax"
+    ],
+    "find": "Peace Park Hondori Hiroshima",
+    "hotels": [
+     {
+      "key": "mystayspeace",
+      "name": "Hotel Mystays Hiroshima Peace Park",
+      "tier": "low",
+      "price": 12800,
+      "url": "https://www.kayak.com/Hiroshima-Hotels.13675.hotel.ksp",
+      "seen": "From-price seen for early October",
+      "family": true,
+      "familyNote": "The triple room has 2 beds and a sofa bed"
+     },
+     {
+      "key": "mitsuihiro",
+      "name": "Mitsui Garden Hotel Hiroshima",
+      "tier": "mid",
+      "price": 16700,
+      "url": "https://www.kayak.com/Hiroshima-Hotels.13675.hotel.ksp",
+      "seen": "From-price seen for early October",
+      "family": true,
+      "familyNote": "The Superior with an extra bed sleeps 3"
+     },
+     {
+      "key": "knothiro",
+      "name": "The Knot Hiroshima",
+      "tier": "high",
+      "price": 30000,
+      "url": "https://www.kayak.com/Hiroshima-Hotels.13675.hotel.ksp",
+      "seen": "From-price seen for early October",
+      "family": null
+     }
+    ]
+   },
+   {
+    "key": "hiroshima-miyajima",
+    "name": "Miyajima and Miyajimaguchi",
+    "short": "Miyajima",
+    "low": 13500,
+    "mid": 24000,
+    "high": 66000,
+    "triple": null,
+    "tripleNote": "Coral Hotel has a room for up to 3, but the price we saw was for 2 people.",
+    "suits": "A quiet night by the shrine after the day visitors leave.",
+    "tax": "Hiroshima tax since April 2026: ¥200 per person per night when each person's share is ¥6,000 or more. It covers Miyajima too.",
+    "src": [
+     "wcoral",
+     "wmakoto",
+     "wryokan",
+     "whirotax"
+    ],
+    "find": "Miyajima",
+    "hotels": [
+     {
+      "key": "coralmiya",
+      "name": "Miyajima Coral Hotel",
+      "tier": "low",
+      "price": 13600,
+      "url": "https://reserve.489ban.net/client/coral-hotel/4/plan/room/16887",
+      "seen": "¥6,792 per person, room only, date not shown. On the mainland side",
+      "family": true,
+      "familyNote": "The room holds up to 3"
+     },
+     {
+      "key": "makoto",
+      "name": "Miyajima Hotel Makoto",
+      "tier": "mid",
+      "price": 24000,
+      "url": "https://hotels.com/ho442543/miyajima-hotel-makoto-hatsukaichi-japan",
+      "seen": "Seen for early January. The page did not say if meals are included",
+      "family": true,
+      "familyNote": "The Japanese-style room is listed for up to 6"
+     },
+     {
+      "key": "iwaso",
+      "name": "Iwaso",
+      "tier": "high",
+      "price": 66200,
+      "url": "https://www.expedia.com/Miyajima-Ryokans.d6128228-aaRyokans.Travel-Guide-Accommodation",
+      "seen": "Seen for mid December. The page did not say if meals are included",
+      "family": null
+     }
+    ]
+   }
+  ]
+ }
+}
