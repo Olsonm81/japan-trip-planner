@@ -25,7 +25,7 @@ const clamp=(v,a,b,d)=>{v=Math.round(+v);return Number.isFinite(v)?Math.min(b,Ma
 const uid=()=>'p'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);
 const hotels=y=>Object.fromEntries(REG.map(r=>[r,y]));
 const townBase=k=>{const t=TOWNS0.find(t=>t.key===k)||TOWNS0[0];return{town:t.key,label:t.name,lat:t.at[0],lng:t.at[1]}};
-const fresh=()=>({id:uid(),title:'Two weeks in May',start:'2027-05-10',nights:13,outAirport:'HND',base:townBase('naha'),free:false,sample:true,stay:HS.clean(),home:null,people:[{id:'p1',name:'Me',votes:{}}],me:'p1',split:null,order:'north',kn:null,pins:null,hand:[],scope:'all',hotel:hotels(30000),rooms:1,roomsHand:false,adults:2,rate:150,view:'discover',sat:false,drive:Drive.clean(null,D.drive.defaults)});
+const fresh=()=>({id:uid(),title:'Two weeks in May',start:'2027-05-10',nights:13,outAirport:'HND',base:townBase('naha'),free:false,sample:true,stay:HS.clean(),home:null,people:[{id:'p1',name:'Me',votes:{}}],me:'p1',split:null,order:'north',kn:null,pins:null,hand:[],scope:'all',hotel:hotels(30000),rooms:1,roomsHand:false,adults:2,rate:150,view:'discover',sat:false,drive:Drive.clean(null,D.drive.defaults),costs:[],ridePay:{},rideAll:false});
 const ALIAS={10:31,45:2}; // places that were merged into another
 function clean(o){
   const f=fresh();if(!o||typeof o!=='object'||!Array.isArray(o.people)||!o.people.length)return null;const old=!o.start;
@@ -43,7 +43,7 @@ function clean(o){
   if(!old&&o.pins&&typeof o.pins==='object'){f.pins={};for(const k in o.pins)if(BY.has(+k))f.pins[+k]=clamp(o.pins[k],-1,n,-1);f.hand=(Array.isArray(o.hand)?o.hand:[]).map(Number).filter(i=>i in f.pins)}
   f.hotel=typeof o.hotel==='number'?hotels(clamp(o.hotel,0,999999,30000)):Object.fromEntries(REG.map(r=>[r,clamp((o.hotel||{})[r],0,999999,30000)]));
   f.rooms=clamp(o.rooms,1,6,1);f.roomsHand=o.roomsHand===undefined?f.rooms>1:!!o.roomsHand;f.rate=clamp(o.rate,50,400,150);
-  f.view=['discover','map','plan','family'].includes(o.view)?o.view:'discover';f.sat=!!o.sat;f.drive=Drive.clean(o.drive,D.drive.defaults);return f;
+  f.view=['discover','map','plan','family','split'].includes(o.view)?o.view:'discover';f.sat=!!o.sat;f.drive=Drive.clean(o.drive,D.drive.defaults);Object.assign(f,Split.clean(o,f.people.map(p=>p.id)));return f;
 }
 function cleanStore(o){if(!o||o.v!==2||!Array.isArray(o.trips))return null;const ids=new Set(),trips=o.trips.slice(0,30).map(clean).filter(Boolean);for(const t of trips){while(ids.has(t.id))t.id=uid();ids.add(t.id)}return trips.length?{v:2,cur:ids.has(o.cur)?o.cur:trips[0].id,trips}:null}
 let ST=null,firstVisit=false;
@@ -167,7 +167,7 @@ function celebrate(id,el){if(!window.Motion)return;const q=ride(id),g=rail(id);
   try{Motion.pick(el.closest('.card,.dpic')||el,q?{kind:q.ferry?'ferry':'car',text:q.ferry?(q.ferry.cost?'Ferry '+yen(q.ferry.cost):'By boat'):drv(id)?dkm(drv(id)):'About '+yen(q.mid)}:{kind:g?vkind(g.mode):'localtrain',text:g?(g.fare?yen(g.fare)+' each':`${mins(g.minutes)} on foot`):'On the list'});if(el.matches('.hrt'))Motion.burst(el)}catch(e){console.warn(e)}}
 
 /* ---------- header and hero ---------- */
-const TABS={discover:['compass','Discover'],map:['map','Map'],plan:['cal','Plan'],family:['people','Votes']};
+const TABS={discover:['compass','Discover'],map:['map','Map'],plan:['cal','Plan'],family:['people','Votes'],split:['yen','Costs']};
 $$('[data-go]').forEach(b=>{if(!b.classList.contains('brand')){const[t,n]=TABS[b.dataset.go];b.innerHTML=ic(t)+`<span>${n}</span>`}b.addEventListener('click',()=>go(b.dataset.go))});
 $$('i[data-i]').forEach(i=>i.outerHTML=ic(i.dataset.i));
 document.body.insertAdjacentHTML('afterbegin',Art.defs);
@@ -731,12 +731,71 @@ function askName(title,val,ok,hint=''){const m=modal(title,`<form>${hint?`<p>${e
 $('#family').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
   if(b=q('[data-me]')){S.me=b.dataset.me;refresh();toast(`${me().name==='Me'?'You are':me().name+' is'} choosing now`)}
   else if(b=q('[data-ren]')){const p=S.people.find(x=>x.id===b.dataset.ren);askName('Rename',p.name,n=>{if(nameTaken(n,p.id))return'Someone already has that name.';p.name=n;refresh()})}
-  else if(b=q('[data-del]')){const i=S.people.findIndex(x=>x.id===b.dataset.del),p=S.people[i],was=S.me;S.people.splice(i,1);if(S.me===p.id)S.me=S.people[0].id;refresh();toast(`${p.name} removed`,'Undo',()=>{S.people.splice(i,0,p);S.me=was;refresh()})}
+  else if(b=q('[data-del]')){const i=S.people.findIndex(x=>x.id===b.dataset.del),p=S.people[i],was=S.me;if(S.costs.some(c=>c.by===p.id||c.for.includes(p.id)))return toast(`${p.name} is part of a shared cost. Change that on the Costs page first.`);S.people.splice(i,1);if(S.me===p.id)S.me=S.people[0].id;refresh();toast(`${p.name} removed`,'Undo',()=>{S.people.splice(i,0,p);S.me=was;refresh()})}
   else if(q('#addP'))askName('Add a person',`Person ${S.people.length+1}`,n=>{if(nameTaken(n))return'Someone already has that name.';const p={id:uid(),name:n,votes:{}};S.people.push(p);S.me=p.id;S.sample=false;refresh();toast(`${n} is choosing now`)});
   else if(q('#sendV'))sendVotes();else if(q('#pasteP'))pastePicks();else if(q('#deck2'))openDeck();
   else if(q('#saveB')){download('Japan trip backup.json',JSON.stringify(ST,null,1),'application/json');toast('Backup saved. It holds all your trips. Look in your Downloads folder.')}});
 $('#family').addEventListener('change',async e=>{if(e.target.id!=='loadB'||!e.target.files[0])return;let o=null,t='';try{t=await e.target.files[0].text();const j=JSON.parse(t);o=cleanStore(j);if(!o){const one=clean(j);if(one)o={v:2,cur:one.id,trips:[one,...ST.trips.filter(x=>x.id!==one.id&&!x.sample)]}}}catch(x){}
   e.target.value='';if(!o){const su=Logic.readSetup(t);if(su&&/^\s*\{/.test(t))return askSetup(su);return toast('That file is not a trip backup. Nothing was changed.')}const old=ST;ST=o;switchTo(ST.cur,'family');toast('Backup loaded','Undo',()=>{ST=old;switchTo(ST.cur,'family')})});
+
+/* ---------- split costs ---------- */
+const nameOf=id=>(S.people.find(p=>p.id===id)||{name:'Someone'}).name,pids=()=>S.people.map(p=>p.id);
+const both=y=>`${yen(y)} <small>${usd(y)}</small>`;
+// Every paid car ride in the plan, one row each. The day's estimate is shared out over its rides.
+function planRides(){
+  const out=[],seen={};for(const m of moves()){const day=Logic.iso(m.d.date),add=(from,to,y)=>{if(y<=0)return;let key=`${day} ${from} > ${to}`;seen[key]=(seen[key]||0)+1;if(seen[key]>1)key+=' '+seen[key];out.push({key,i:m.d.i,from,to,yen:y})};
+    if(m.uberYen&&m.car){const L=m.car.legs,w=L.map(l=>l.low+l.high),W=w.reduce((a,b)=>a+b,0);let left=Math.round(m.uberYen);L.forEach((l,i)=>{const y=i===L.length-1?left:Math.round(m.uberYen*w[i]/W/10)*10;left-=y;add(l.from,l.to,y)})}
+    if(m.taxiYen)add(BN(m.d.base),'taxi for the last stretch',Math.round(m.taxiYen))}
+  return out}
+function planCosts(){const mv=moves(),t=k=>mv.reduce((a,m)=>a+m[k],0),act=X.picks.reduce((a,p)=>a+total(BY.get(p.id)),0),rent=renting()&&X.car.of?t('carYen')-t('uberYen')+X.car.once:0;
+  return[['Hotels',hotelYen()],['Activities',act],['Trains and flights',t('moveYen')+t('outYen')+t('localYen')],['Rental car',rent]].map(([n,y])=>[n,Math.round(y)]).filter(x=>x[1]>0)}
+function splitNow(){const ids=pids(),bal=Split.balances(S.costs,ids,S.rate),done=new Set(S.costs.map(c=>c.ride).filter(Boolean)),rides=planRides().filter(r=>!done.has(r.key)),as=Split.assign(rides,ids,S.ridePay,S.rideAll?bal.net:undefined);
+  const net=Object.fromEntries(ids.map(i=>[i,as.net[i]+(S.rideAll?bal.net[i]:0)]));return{ids,bal,rides,as,ridePays:Split.settle(net),pays:Split.settle(bal.net)}}
+const payList=l=>`<ul class="pays">${l.map(p=>`<li><span><b>${esc(nameOf(p.from))}</b> pays <b>${esc(nameOf(p.to))}</b></span><strong>${both(p.yen)}</strong></li>`).join('')}</ul>`;
+function drawSplit(){
+  const el=$('#split');if(S.people.length<2){el.innerHTML=`<div class="phead"><div><h2>Split costs</h2><p>See who paid, who owes whom and who should pay for which ride.</p></div></div><div class="empty"><p>Add the other people on your trip first. Costs are split between everyone on the Votes page.</p><button class="btn love" data-sadd>${ic('plus')}Add a person</button></div>`;return}
+  const Z=splitNow(),n=Z.ids.length,B=Z.bal,plan=planCosts(),opts=S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  const person=p=>{const y=B.net[p.id];return`<li><span class="av">${esc(initial(p.name))}</span><div><b>${esc(p.name)}</b><small>Paid ${yen(B.paid[p.id])}, share ${yen(B.owes[p.id])}</small><strong class="${y>0?'up':y<0?'down':''}">${y>0?'Gets back '+yen(y):y<0?'Owes '+yen(-y):'Even'}</strong></div></li>`};
+  const cost=c=>{const y=Split.yen(c,S.rate),s=Math.round(y/c.for.length);return`<li><div><b>${esc(c.what)}</b><small>${esc(nameOf(c.by))} paid. ${c.for.length===n?'Split between everyone':'Split between '+c.for.map(i=>esc(nameOf(i))).join(', ')}, ${yen(s)} each</small></div><strong>${both(y)}</strong><span class="pbt"><button class="round" data-cedit="${c.id}" aria-label="Edit ${esc(c.what)}">${ic('edit')}</button><button class="round" data-cdel="${c.id}" aria-label="Remove ${esc(c.what)}">${ic('x')}</button></span></li>`};
+  const ride1=r=>{const hand=S.ridePay[r.key],who=Z.as.of[r.key],label=`${r.from} to ${r.to}, ${dname(r.i)}`;return`<li><div><b>${esc(r.from)} to ${esc(r.to)}</b><small>${dname(r.i)}, about ${yen(r.yen)}</small></div><label><span class="vh">Who pays for ${esc(label)}</span><select data-rp="${esc(r.key)}"><option value="">${hand?'Choose for us':esc(nameOf(who))+' (suggested)'}</option>${S.people.map(p=>`<option value="${p.id}" ${hand===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><button class="mini" data-rdone="${esc(r.key)}" aria-label="Add the real price of ${esc(label)}">${ic('check')}Paid</button></li>`};
+  keep(el,()=>{el.innerHTML=`<div class="phead"><div><h2>Split costs</h2><p>Add what someone paid. It is shared equally between ${n===2?'the two of you, 50/50':`all ${n} of you`}, unless you untick someone.</p></div><div class="pact"><button class="btn love" id="addC">${ic('plus')}Add a cost</button>${S.costs.length||Z.rides.length?`<button class="btn ghost" id="copyC">${ic('copy')}Copy summary</button>`:''}</div></div>
+  <ul class="bal">${S.people.map(person).join('')}</ul>
+  <div class="two sp"><section><h3>Who owes whom</h3>${Z.pays.length?payList(Z.pays):`<p class="dim">${S.costs.length?'You are all even.':'Nothing paid yet. Add a hotel or another cost when someone buys it.'}</p>`}
+  <h3>What was paid${S.costs.length?`, ${yen(B.total)}`:''}</h3>${S.costs.length?`<ul class="clist">${S.costs.map(cost).join('')}</ul>`:''}
+  ${plan.length?`<h4>From your plan, estimates</h4><ul class="clist est">${plan.map(([w,y])=>`<li><div><b>${w}</b><small>About ${yen(y)}, ${yen(y/n)} each</small></div><button class="mini" data-cadd="${w}" data-y="${y}" aria-label="Add ${w} as paid">${ic('plus')}Add</button></li>`).join('')}</ul>`:''}
+  ${S.adults!==n?`<p class="dim">Your plan prices are for ${plural(S.adults,'traveller')}, but ${n} people share costs here. Change travellers on the Plan page, or people on the Votes page.</p>`:''}</section>
+  <section><h3>Who pays for which ride</h3>${Z.rides.length?`<p class="dim">Rides in your plan come to about ${yen(Z.as.total)}, so a fair share is ${yen(Z.as.total/n)} each.</p>
+  <div class="seg" role="group" aria-label="How to share the rides"><button data-rall="0" aria-pressed="${!S.rideAll}">Split rides evenly</button><button data-rall="1" aria-pressed="${S.rideAll}">Use rides to pay back</button></div>
+  <p class="dim">${S.rideAll?'People who already paid more for other things get fewer rides.':'Looks at the rides alone.'}</p>
+  <ul class="rtot">${S.people.map(p=>`<li><b>${esc(p.name)}</b><span>${plural(Z.rides.filter(r=>Z.as.of[r.key]===p.id).length,'ride')}, ${yen(Z.as.pay[p.id])}</span></li>`).join('')}</ul>
+  <h4>${S.rideAll?'Left to settle after the rides and everything paid':'Left to settle after the rides'}</h4>${Z.ridePays.length?payList(Z.ridePays):'<p class="dim">Nothing. It comes out even.</p>'}
+  <ul class="clist rides">${Z.rides.map(ride1).join('')}</ul><p class="dim">Prices are estimates. Tap Paid after a ride to add the real price.</p>`:`<p class="dim">${renting()?'You chose a rental car, so there are no Uber rides to share. Add the rental car as a cost.':S.costs.some(c=>c.ride)?'Every ride in your plan is paid.':'Heart some places first. The Uber rides in your plan show up here.'}</p>`}</section></div>
+  <p class="dim">Costs stay in this browser and are not in setup or votes links. One person can keep the list and send the summary.</p>`});
+}
+function costForm(c,done){
+  const isNew=!c.id,m=modal(isNew?'Add a cost':'Change cost',`<form id="cf"><label>What was it for?<input name="what" maxlength="60" autocomplete="off" required value="${esc(c.what||'')}" placeholder="Hotel in Kyoto"></label>
+  <div class="f2"><label>Amount<input name="amt" type="number" inputmode="decimal" min="0" step="any" required value="${c.amt||''}"></label><label>Currency<select name="cur"><option value="y">Yen ¥</option><option value="d" ${c.cur==='d'?'selected':''}>US dollars $</option></select></label></div>
+  <label>Who paid?<select name="by">${S.people.map(p=>`<option value="${p.id}" ${p.id===(c.by||S.me)?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
+  <fieldset><legend>Split between</legend>${S.people.map(p=>`<label class="tick"><input type="checkbox" name="for" value="${p.id}" ${!c.for||c.for.includes(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')}</fieldset>
+  <p id="cE" role="status"></p><button class="btn love">Save</button></form>`,'small'),f=$('#cf'),E1=$('#cE');
+  const read=()=>({what:f.what.value.trim(),amt:+f.amt.value,cur:f.cur.value,by:f.by.value,for:$$('[name=for]:checked',f).map(x=>x.value)});
+  const show=()=>{const v=read();E1.className='';E1.textContent=v.amt>0&&v.for.length?`${yen(Split.yen(v,S.rate)/v.for.length)} (${usd(Split.yen(v,S.rate)/v.for.length)}) each`:''};
+  f.oninput=show;show();f.what.focus();
+  f.onsubmit=e=>{e.preventDefault();const v=read(),bad=!v.what?'Type what it was for.':!(v.amt>0&&v.amt<=99999999)||!(Split.yen(v,S.rate)>0)?'Type the amount that was paid.':!v.for.length?'Tick at least one person.':'';if(bad){E1.className='warn';E1.textContent=bad;return}
+    const k={...c,...v,id:c.id||uid()},i=S.costs.findIndex(x=>x.id===k.id);i<0?S.costs.push(k):S.costs[i]=k;Object.assign(S,Split.clean(S,pids()));S.sample=false;m.close();refresh(false);toast(isNew?'Cost added':'Cost changed')}}
+function splitText(){const Z=splitNow(),flat=y=>`${yen(y)} (${usd(y)})`,pay=l=>l.length?l.map(p=>`${nameOf(p.from)} pays ${nameOf(p.to)} ${flat(p.yen)}`):['All even'];
+  return[S.title,...(S.costs.length?['','Paid so far',...S.costs.map(c=>`${c.what}: ${nameOf(c.by)} paid ${flat(Split.yen(c,S.rate))}, split between ${c.for.map(nameOf).join(', ')}`),'','Who owes whom',...pay(Z.pays)]:[]),
+    ...(Z.rides.length?['','Who pays for which ride (estimates)',...Z.rides.map(r=>`${dname(r.i)}, ${r.from} to ${r.to}: ${nameOf(Z.as.of[r.key])}, about ${yen(r.yen)}`),'',S.rideAll?'Left to settle after the rides and everything paid':'Left to settle after the rides',...pay(Z.ridePays)]:[])].join('\n')}
+$('#split').addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;
+  if(q('[data-sadd]')){go('family');$('#addP')?.click()}
+  else if(q('#addC'))costForm({});
+  else if(b=q('[data-cadd]'))costForm({what:b.dataset.cadd,amt:+b.dataset.y});
+  else if(b=q('[data-cedit]'))costForm(S.costs.find(c=>c.id===b.dataset.cedit));
+  else if(b=q('[data-cdel]')){const i=S.costs.findIndex(c=>c.id===b.dataset.cdel),t=S,c=S.costs[i];S.costs.splice(i,1);refresh(false);toast(`${c.what} removed`,'Undo',()=>{t.costs.splice(i,0,c);refresh(false)})}
+  else if(b=q('[data-rall]')){S.rideAll=b.dataset.rall==='1';refresh(false)}
+  else if(b=q('[data-rdone]')){const Z=splitNow(),r=Z.rides.find(r=>r.key===b.dataset.rdone);if(r)costForm({what:`Ride, ${r.from} to ${r.to}`.slice(0,60),amt:r.yen,by:Z.as.of[r.key],ride:r.key})}
+  else if(q('#copyC')){const t=splitText();if(await copyText(t))toast('Summary copied. It has names and amounts in it.');else{modal('Your summary',`<p>Copy this text. It has names and amounts in it.</p><textarea readonly rows="12" id="stx" aria-label="Summary">${esc(t)}</textarea>`,'small');$('#stx').select()}}});
+$('#split').addEventListener('change',e=>{const k=e.target.dataset.rp;if(!k)return;if(e.target.value)S.ridePay[k]=e.target.value;else delete S.ridePay[k];refresh(false)});
 
 /* send and receive votes without a server */
 function votesText(){const p=me(),code=Logic.encode(p.name,p.votes),web=webHome();return{code,url:web?web+'#votes='+code:'',code_text:`${p.name==='Me'?'My':p.name+"'s"} Japan votes. Paste this whole message into the planner: ${code}`}}
@@ -772,14 +831,15 @@ function pastePicks(){
 const setupOf=t=>({v:1,title:t.title,start:t.start,nights:t.nights,outAirport:t.outAirport,adults:t.adults,voters:t.people.map(p=>p.name),...(!t.free&&HS.area(t.stay)?{stay:HS.pack(t.stay,t.hotel.Okinawa,t.rooms)}:{}),base:!t.free&&HS.area(t.stay)?null:t.free||t.base.town!=='naha'?{label:t.base.label,lat:t.base.lat,lng:t.base.lng,free:t.free}:null});
 const baseFrom=b=>{const t=TOWNS0.find(t=>t.name===b.label&&Math.abs(t.at[0]-b.lat)<1e-3&&Math.abs(t.at[1]-b.lng)<1e-3);return t?townBase(t.key):{label:b.label,lat:b.lat,lng:b.lng}};
 function switchTo(id,view){S=ST.trips.find(t=>t.id===id)||ST.trips[0];ST.cur=S.id;useTrip();S.pins&&loosen();derive();drawTrip();shown=null;drawFilters();drawGrid();refresh(false);Map1.home();if(view||S.view!==document.body.dataset.view)go(view||document.body.dataset.view,true)}
+const inCosts=(t,id)=>t.costs.some(c=>c.by===id||c.for.includes(id));
 // Put a setup into a trip. Votes already there are kept; people are matched by name.
 function applySetup(t,o,who){
   Object.assign(t,{title:o.title,start:o.start,nights:o.nights,outAirport:o.outAirport,adults:o.adults,sample:false,free:!!(o.base&&o.base.free),base:o.base?baseFrom(o.base):townBase('naha'),stay:HS.clean(),home:null});
   if(o.stay&&HS.area(HS.clean(o.stay))){setStay(t,o.stay,o.stay.price);t.home=null;t.rooms=o.stay.rooms;t.roomsHand=true}
   const old=t.people,lone=old.length===1&&old[0].name==='Me'?old[0]:null,same=n=>old.find(p=>p.name.toLowerCase()===n.toLowerCase());
   t.people=o.voters.map(n=>same(n)||{id:uid(),name:n,votes:{}});
-  if(lone&&!t.people.includes(lone)){const p=t.people.find(p=>p.name===who);if(p){Object.assign(p.votes,lone.votes)}else if(Object.keys(lone.votes).length)t.people.push(lone)}
-  for(const p of old)if(!t.people.includes(p)&&p!==lone&&Object.keys(p.votes).length&&t.people.length<12)t.people.push(p);
+  if(lone&&!t.people.includes(lone)){const p=t.people.find(p=>p.name===who);if(p){Object.assign(p.votes,lone.votes);const sw=i=>i===lone.id?p.id:i;for(const c of t.costs){c.by=sw(c.by);c.for=c.for.map(sw)}}else if(Object.keys(lone.votes).length||inCosts(t,lone.id))t.people.push(lone)}
+  for(const p of old)if(!t.people.includes(p)&&p!==lone&&(inCosts(t,p.id)||Object.keys(p.votes).length&&t.people.length<12))t.people.push(p);
   t.me=(t.people.find(p=>p.name===who)||t.people[0]).id;t.split=t.split==null?null:Math.min(t.split,t.nights);t.pins=null;t.hand=[];t.kn=null}
 function askSetup(o){
   const twin=ST.trips.find(t=>!t.sample&&t.title===o.title&&t.start===o.start),used=t=>t.people.some(p=>Object.keys(p.votes).length),cur0=S,choice=!twin&&!cur0.sample||!twin&&used(cur0);
@@ -885,7 +945,7 @@ document.addEventListener('keydown',e=>{if(!$('#deck').open||$('#detail').open||
 function credits(){
   const c=Object.entries(D.credits),src=l=>l.map(x=>typeof x==='string'?`<a href="${href(x)}" target="_blank" rel="noopener">${esc(x.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:`<a href="${href(x.url)}" target="_blank" rel="noopener">${esc(x.label||x.title||x.name||x.url)}</a>`).join(', '),tx=Object.values(TR.taxi).flatMap(t=>t&&t.source?[t.source]:[]).filter((x,i,a)=>a.indexOf(x)===i);
   modal('Credits and sources',`<h3>Prices and times</h3><p>Prices, hours, travel times and hotel costs are estimates for planning. They can change before your trip. Check each place before you book.</p>
-  <h3>Your privacy</h3><p>There is no server and no account. Trips, names and votes stay in this browser. Links you send carry only what they say they carry. Setup files and backups include your start pin and names. Street maps load from Japan’s map agency (GSI), which can see your internet address and the area you look at, but not your pin, names or dates.</p>
+  <h3>Your privacy</h3><p>There is no server and no account. Trips, names and votes stay in this browser. Links you send carry only what they say they carry. Setup files and backups include your start pin and names. Shared costs are saved only in this browser, in backups and in the summary you copy. Street maps load from Japan’s map agency (GSI), which can see your internet address and the area you look at, but not your pin, names or dates.</p>
   <h3>Car rides in Okinawa</h3><ul class="cr">${D.rides.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p>Sources: ${src(D.rides.sources)}.</p>
   <h3>Rental car and US license</h3><ul class="cr">${D.drive.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p>Checked ${esc(D.drive.checked)}. Sources: ${srcs(Object.keys(D.drive.sources))}.</p>
   <h3>Hotels in Okinawa</h3><ul class="cr">${D.hotels.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p>Checked ${esc(D.hotels.checked)}. Sources: ${staySrc()}.</p>
@@ -896,19 +956,19 @@ function credits(){
 $('#openCredits').onclick=credits;
 
 /* ---------- views ---------- */
-function go(v,quiet){v={votes:'family'}[v]||v;if(!TABS[v])v='discover';if(!quiet&&S.view!==v)H.push({view:v});S.view=v;document.body.dataset.view=v;if(v!=='map'){Map1.stopPlay();Map1.stopStays()}$$('[data-go]').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));save();if(v==='plan')drawPlan();if(v==='family')drawFamily();
-  scrollTo(0,0);if(v!=='family')paintSplit(shown??X.k/N);const was=!!Map1.map;Map1.visible();if(was&&(v==='map'||v==='discover')&&Map1.map&&Map1.map.getZoom()<8)Map1.refit()}
+function go(v,quiet){v={votes:'family'}[v]||v;if(!TABS[v])v='discover';if(!quiet&&S.view!==v)H.push({view:v});S.view=v;document.body.dataset.view=v;if(v!=='map'){Map1.stopPlay();Map1.stopStays()}$$('[data-go]').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));save();if(v==='plan')drawPlan();if(v==='family')drawFamily();if(v==='split')drawSplit();
+  scrollTo(0,0);if(v!=='family'&&v!=='split')paintSplit(shown??X.k/N);const was=!!Map1.map;Map1.visible();if(was&&(v==='map'||v==='discover')&&Map1.map&&Map1.map.getZoom()<8)Map1.refit()}
 $('#voter').onchange=e=>{if(e.target.value==='+'){drawVoter();go('family');$('#addP')?.click();return}S.me=e.target.value;refresh();if(F.mine)drawGrid()};
 function drawVoter(){$('#voter').innerHTML=S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')+'<option value="+">Add a person…</option>';$('#voter').value=S.me}
 function refresh(animate=true){
   derive();drawVoter();sides(X.k);animate?slideTo(X.k/N):paintSplit(X.k/N);heroText();
   if(F.mine)drawGrid();else{syncCards();Map1.draw()}
-  if(S.view==='plan')drawPlan();if(S.view==='family')drawFamily();if($('#detail').open)syncDetail();save();
+  if(S.view==='plan')drawPlan();if(S.view==='family')drawFamily();if(S.view==='split')drawSplit();if($('#detail').open)syncDetail();save();
 }
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;Map1.visible();sides(X.k)}});
 window.App={go};
 derive();drawTrip();drawFilters();drawGrid();refresh(false);go(S.view,true);
 try{history.scrollRestoration='manual';history.replaceState({view:S.view},'')}catch(e){}
 if(!readHash()&&firstVisit)welcome();
-window.TripPlanner={stay:HS,stayRank,get state(){return S},get store(){return ST},get derived(){return X},get map(){return Map1.map},engine:E,logic:Logic,rides:RD,trains:TR,drive:DR,moves,legs:()=>Map1.legs(),setupLink:()=>Logic.packSetup(setupOf(S)),get riding(){const r=Map1.riding();return{id:r.id,wait:r.wait,arrived:!!(r.trip&&r.trip.arrived)}}};
+window.TripPlanner={stay:HS,stayRank,get state(){return S},get store(){return ST},get derived(){return X},get map(){return Map1.map},engine:E,logic:Logic,rides:RD,trains:TR,drive:DR,split:Split,splitNow,moves,legs:()=>Map1.legs(),setupLink:()=>Logic.packSetup(setupOf(S)),get riding(){const r=Map1.riding();return{id:r.id,wait:r.wait,arrived:!!(r.trip&&r.trip.arrived)}}};
 })();

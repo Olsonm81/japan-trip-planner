@@ -92,7 +92,7 @@ const leafCss=read(path.join(LEAF,'leaflet.css')).replace(/url\((?!["']?data:)[^
 const opt=f=>fs.existsSync(R('src',f))?'\n'+read(R('src',f)):(console.warn('note: no src/'+f+' yet'),'');
 const parts={FONTS:fonts,LEAFLET_CSS:leafCss,CSS:read(R('src/style.css'))+opt('motion.css'),DATA:'%%DATA%%',
   LEAFLET_JS:js(read(path.join(LEAF,'leaflet.js')).replace(/\/\/# sourceMappingURL.*$/m,'')),
-  JS:js(['stay.js','logic.js','rides.js','trains.js','drive.js','art.js','motion.js','tour.js','app.js'].map(opt).join('\n'))};
+  JS:js(['stay.js','logic.js','rides.js','trains.js','drive.js','split.js','art.js','motion.js','tour.js','app.js'].map(opt).join('\n'))};
 const html=read(R('src/template.html')).replace(/\/\*%%(\w+)%%\*\//g,(m,k)=>{if(!(k in parts))throw Error('unknown slot '+k);return parts[k]});
 fs.mkdirSync(R('docs'),{recursive:true});
 // Two copies of the same page: one offline file with everything inside, and a light one for hosting with its photos beside it.
