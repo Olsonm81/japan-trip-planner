@@ -99,7 +99,7 @@ fs.mkdirSync(R('dist'),{recursive:true});
 const fill=(h,d)=>h.replace('%%DATA%%',()=>safe(d)),out=R('dist/Japan Trip Planner.html');fs.writeFileSync(out,fill(html,data));
 fs.rmSync(R('dist/photos'),{recursive:true,force:true});fs.mkdirSync(R('dist/photos/small'),{recursive:true});
 const pick=(o,d,i)=>Object.fromEntries(Object.keys(o).map(id=>{const f=`photos/${d}${id}.webp`;fs.writeFileSync(R('dist',f),raw[id][i]);return[id,f]}));
-const web=fill(html.replace('<meta name="theme-color"','<meta name="robots" content="noindex">\n$&'),{...data,photos:pick(photos,'',0),thumbs:pick(thumbs,'small/',1)});
+const web=fill(html,{...data,photos:pick(photos,'',0),thumbs:pick(thumbs,'small/',1)});
 fs.writeFileSync(R('dist/index.html'),web);fs.writeFileSync(R('dist/.nojekyll'),'');
 const bad=web.replace(/base64,[A-Za-z0-9+/=]+/g,'').match(/.{0,40}(korea|busan).{0,40}/gi);
 if(bad){console.error('ERROR: unwanted place names found:',bad);process.exitCode=1}
