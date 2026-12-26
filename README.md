@@ -1,6 +1,6 @@
 # Japan Trip Planner
 
-A single web page that helps a group plan a trip to Japan. Everyone hearts the places they like. The planner shares out the nights, fills the days, and estimates tickets, hotels, trains, flights and taxis. In Okinawa it compares Uber with a rental car, and hotel areas for people who do not stay with family or friends. It works offline after loading, except for street and satellite map detail.
+A single web page that helps a group plan a trip to Japan. You fill the trip one day at a time: choose an activity, pick its day, and repeat until the day is full. Only what still fits is offered. Everyone can heart places, and favorites come first. Each day is one loop of rides from where you stay, and the planner estimates flights, tickets, hotels, trains and taxis. In Okinawa it compares Uber with a rental car, and hotel areas for people who do not stay with family or friends. It works offline after loading, except for street and satellite map detail.
 
 There is no server and no account. Trips and votes stay in each person's browser and move between phones in links.
 
@@ -30,6 +30,7 @@ Set `CHROME=/path/to/chrome` if Chrome is somewhere else.
 | Path | What it holds |
 | --- | --- |
 | `stops_old.json`, `new_stops.json`, `route_stops.json` | Places. Later files win for the same `id` |
+| `flights.json` | Airports and fare estimates for the flights to Japan and home |
 | `kayak_stops.json` | Kayak trips and rentals in Okinawa, ids 301 and up. `kayak` holds type, guide and minimum age. `boatLike` borrows another island's ferry |
 | `patches.json`, `route_patches.json` | Corrections by place `id` |
 | `regions.json` | Region introductions |

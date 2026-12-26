@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Japan trip planner</title>
-<meta name="description" content="Pick places in Japan together, share out your nights and see what rides, trains and tickets cost.">
+<meta name="description" content="Plan a trip to Japan one day at a time, with what still fits and what it costs.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F7F8F6">
@@ -13,22 +13,22 @@
 <style>/*%%LEAFLET_CSS%%*/</style>
 <style>/*%%CSS%%*/</style>
 </head>
-<body data-view="discover">
+<body data-view="day">
 <noscript><p style="padding:24px;font:18px sans-serif">This planner needs a web browser. Save the file, then open it with Chrome, Edge, Firefox or Safari.</p></noscript>
-<a class="skip" href="#main">Skip to the ideas</a>
+<a class="skip" href="#main">Skip to the planner</a>
 <header class="top">
-  <button class="brand" data-go="discover" aria-label="Japan trip planner, go to Discover"><span class="sun" aria-hidden="true"></span><b>Japan<br>planner</b></button>
+  <button class="brand" data-go="day" aria-label="Japan trip planner, go to your days"><span class="sun" aria-hidden="true"></span><b>Japan<br>planner</b></button>
   <button class="tripb" id="tripBtn" data-tour="setup" aria-label="Your trips and settings"><i data-i="cal"></i><span><b id="tripName"></b><small id="countdown"></small></span><i data-i="edit"></i></button>
-  <nav class="tabs" aria-label="Main"><button data-go="discover"></button><button data-go="map"></button><button data-go="plan"></button><button data-go="family"></button><button data-go="split"></button></nav>
+  <nav class="tabs" aria-label="Main"><button data-go="day"></button><button data-go="discover"></button><button data-go="family"></button><button data-go="plan"></button></nav>
   <div class="topright">
     <button class="round help" data-help aria-label="Show me how it works"><i data-i="question"></i></button>
     <label class="voter"><span class="vh">Who is choosing</span><i data-i="user"></i><select id="voter"></select></label>
-    <button class="btn love" id="openDeck" data-tour="deck" aria-label="Help me choose"><i data-i="cards"></i><span>Help me choose</span></button>
   </div>
 </header>
 <main id="main" tabindex="-1">
+  <section id="day" aria-label="Your days, one at a time"></section>
   <section id="hero" aria-labelledby="headline">
-    <div class="say"><h1 id="headline"></h1><p id="why"></p><button class="btn love" id="deckHero"><i data-i="cards"></i>Help me choose</button></div>
+    <div class="say"><h1 id="headline"></h1><p id="why"></p></div>
     <div id="screen" data-tour="split">
       <div class="scenes" aria-hidden="true"><div id="scMain"></div><div id="scOki"></div><div class="folds" id="folds"></div></div>
       <div class="side l" id="sideL"></div><div class="side r" id="sideR"></div>
@@ -37,7 +37,9 @@
     </div>
     <div class="presets"><span id="dragHint">Drag the sun to try a split</span><span class="pbtns"><button data-split="9">Beach-heavy</button><button data-split="6">Balanced</button><button data-split="3">City-heavy</button></span><button class="btn" id="useSuggested"></button></div>
     <section id="regionStrip" aria-label="Nights in each mainland region"></section>
-    <div id="impact"></div>
+    <div id="nwarn"></div>
+    <p class="ndone"><button class="btn love" data-go2="day">Done, plan my days</button></p>
+    <details class="tuck" id="nmore"><summary><i data-i="bed"></i><span><b>Hotel prices and weather</b><small>Only if you want them now</small></span></summary><div id="impact"></div></details>
   </section>
   <section id="browse" aria-label="Browse ideas">
     <div id="filters" data-tour="filters"></div>
@@ -48,7 +50,7 @@
   <section id="split" aria-label="Split costs"></section>
 </main>
 <footer><p>Prices, hours and travel times are estimates. Check each place before you book.</p><span class="fl"><button class="link" data-help>Show me how it works</button><button class="link" data-guide>Driving in Okinawa</button><button class="link" id="openCredits">Credits and sources</button></span></footer>
-<nav class="tabbar" aria-label="Main"><button data-go="discover"></button><button data-go="map"></button><button data-go="plan"></button><button data-go="family"></button><button data-go="split"></button></nav>
+<nav class="tabbar" aria-label="Main"><button data-go="day"></button><button data-go="discover"></button><button data-go="family"></button><button data-go="plan"></button></nav>
 <dialog id="detail" aria-label="Activity details"></dialog>
 <dialog id="deck" aria-label="Help me choose"></dialog>
 <dialog id="modal" aria-label="Dialog"></dialog>

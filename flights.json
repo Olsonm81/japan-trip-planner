@@ -1,0 +1,20 @@
+{"checked":"December 26, 2026",
+"groups":{
+"east":{"label":"US East Coast to Okinawa fares","oka":[1273,1593,2110],"HND":[1154,1400,1732],"KIX":[1111,1248,1482]},
+"central":{"label":"US Midwest to Okinawa fares","oka":[1310,1778,2036]},
+"west":{"label":"US West Coast to Okinawa fares","oka":[969,1225,1588]},
+"us":{"label":"average US to Okinawa fares","oka":[1064,1341,1768]}},
+"domestic":{"HND":[80,125,175],"KIX":[65,95,150]},
+"busy":1.2,
+"airports":{
+"ATL":["Atlanta","east"],"AUS":["Austin","central"],"BNA":["Nashville","central"],"BOS":["Boston","east"],"BWI":["Baltimore","east"],"CLT":["Charlotte","east"],"DEN":["Denver","us"],"DFW":["Dallas","central"],"DTW":["Detroit","central"],"EWR":["Newark","east"],"HNL":["Honolulu","us"],"IAD":["Washington Dulles","east"],"IAH":["Houston","central"],"JFK":["New York JFK","east"],"LAS":["Las Vegas","west"],"LAX":["Los Angeles","west"],"MCO":["Orlando","east"],"MIA":["Miami","east"],"MSP":["Minneapolis","central"],"ORD":["Chicago O'Hare","central"],"PDX":["Portland","west"],"PHL":["Philadelphia","east"],"PHX":["Phoenix","west"],"RDU":["Raleigh","east"],"SAN":["San Diego","west"],"SEA":["Seattle","west"],"SFO":["San Francisco","west"],"SLC":["Salt Lake City","us"],
+"FRA":["Frankfurt",""],"LHR":["London Heathrow",""],"SIN":["Singapore",""],"SYD":["Sydney",""],"YVR":["Vancouver",""],"YYZ":["Toronto",""]},
+"sources":[
+{"label":"Kayak, US East Coast to Okinawa","url":"https://www.kayak.com/flight-routes/Washington-WAS/Okinawa-Naha-OKA"},
+{"label":"Kayak, US East Coast to Tokyo","url":"https://www.kayak.com/flight-routes/Washington-WAS/Tokyo-TYO"},
+{"label":"Kayak, US East Coast to Osaka","url":"https://www.kayak.com/flight-routes/Washington-Dulles-Intl-IAD/Osaka-Kansai-Intl-KIX"},
+{"label":"Kayak, Chicago to Okinawa","url":"https://www.kayak.com/flight-routes/Chicago-O-Hare-Intl-ORD/Okinawa-Naha-OKA"},
+{"label":"Kayak, Los Angeles to Okinawa","url":"https://kayak.com/flight-routes/Los-Angeles-LAX/Okinawa-Naha-OKA"},
+{"label":"Kayak, US to Okinawa","url":"https://www.kayak.com/flight-routes/United-States-US0/Okinawa-Naha-OKA"},
+{"label":"Kayak, Okinawa to Tokyo","url":"https://www.kayak.com/flight-routes/Okinawa-Naha-OKA/Tokyo-TYO"},
+{"label":"Kayak, Osaka and Okinawa","url":"https://www.kayak.com/flight-routes/Osaka-Kansai-Intl-KIX/Okinawa-Naha-OKA"}]}

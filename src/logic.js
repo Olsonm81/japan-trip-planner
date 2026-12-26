@@ -1,6 +1,6 @@
 /* Pure planning logic. No page access, so it can be tested on its own. */
 const Logic=(()=>{
-  const StayRules=typeof Stay!=='undefined'?Stay:require('./stay.js');
+  const StayRules=typeof Stay!=='undefined'?Stay:require('./stay.js'),FlightRules=typeof Flights!=='undefined'?Flights:require('./flights.js');
   const FULL=7,MAIN=['Tochigi','Tokyo','Fuji','Kyoto','Osaka','Hiroshima'],REGIONS=[...MAIN,'Okinawa'];
   // Bases close enough for a day trip without changing hotel.
   const NEAR={Tokyo:['Tochigi','Fuji'],Tochigi:['Tokyo'],Fuji:['Tokyo'],Kyoto:['Osaka'],Osaka:['Kyoto','Hiroshima'],Hiroshima:['Osaka'],Okinawa:[]};
@@ -28,8 +28,8 @@ const Logic=(()=>{
     const travelOf=s=>{const t=opts.travel&&opts.travel(s.id);return t!=null?t:s.travel!=null?s.travel:DEFAULT[s.region]};
     const tripOf=(s,day)=>{if(!day||!isMain(s.region)||!isMain(day.base))return travelOf(s);const t=opts.trip&&opts.trip(s.id,day);if(t!=null)return t;return travelOf(s)+(day.type==='full'&&day.base!==s.region?2*hopMin(day.base,s.region)/60:0)};
     const isBig=s=>s.cat==='stay'||s.hours+travelOf(s)>=FULL;
-    let N=13,DAYS=[],end='Tokyo',tripKey='';const memo=new Map();
-    function setTrip(t){N=t.nights;end=t.end||'Tokyo';const a=parseDay(t.start)||new Date(Date.UTC(2027,4,10));DAYS=Array.from({length:N+1},(_,i)=>new Date(a.getTime()+i*864e5));tripKey=[iso(a),N,end].join();memo.clear()}
+    let N=13,DAYS=[],end='Tokyo',tripKey='',CAP={};const memo=new Map();
+    function setTrip(t){N=t.nights;CAP=t.caps||{};end=t.end||'Tokyo';const a=parseDay(t.start)||new Date(Date.UTC(2027,4,10));DAYS=Array.from({length:N+1},(_,i)=>new Date(a.getTime()+i*864e5));tripKey=[iso(a),N,end,CAP.arrive,CAP.fly,CAP.leave].join();memo.clear()}
     setTrip({start:'2027-05-10',nights:13});
     // Closed on that weekday, or outside the only dates it runs. "warn" means many shops shut, not all.
     function closed(s,date){if(!date)return'';const d=iso(date);if(s.season&&(d.slice(5)<s.season[0]||d.slice(5)>s.season[1])||s.firstDate&&d<s.firstDate||s.lastDate&&d>s.lastDate||s.months&&!s.months.includes(date.getUTCMonth()+1))return'dates';
@@ -73,9 +73,9 @@ const Logic=(()=>{
     function skeleton(n){
       return DAYS.map((date,i)=>{
         const prev=i?n[i-1]:null,base=i<N?n[i]:prev;let type='full',cap=FULL;
-        if(!i){type='arrive';cap=2.5}
-        else if(i===N){type='leave';cap=base===end?(base==='Okinawa'?1.5:2):0}
-        else if(prev!==base){type=prev==='Okinawa'||base==='Okinawa'?'fly':'train';cap=type==='fly'?3:Math.min(5.5,Math.max(2.5,6-hopMin(prev,base)/60*.8))}
+        if(!i){type='arrive';cap=CAP.arrive??2.5}
+        else if(i===N){type='leave';cap=base===end?CAP.leave??(base==='Okinawa'?1.5:2):0}
+        else if(prev!==base){type=prev==='Okinawa'||base==='Okinawa'?'fly':'train';cap=type==='fly'?CAP.fly??3:Math.min(5.5,Math.max(2.5,6-hopMin(prev,base)/60*.8))}
         return{i,date,base,from:prev,type,cap,ids:[]};
       });
     }
@@ -205,7 +205,7 @@ const Logic=(()=>{
       return stops.filter(s=>(s.setting==='inside'||s.setting==='covered')&&s.region===at.region&&s.cat!=='stay'&&s.cost!=='Included'&&!s.advance&&openOn(s,day.date)&&!isBig(s)&&!isAirport(s)&&!used.has(s.id)&&dist(s,at)<25)
         .map(s=>({s,v:(score(s.id)||0)*3+(s.top?2:0)-dist(s,at)*.25+Math.min(s.hours,3)*.5})).sort((a,b)=>b.v-a.v).slice(0,2).map(x=>x.s);
     }
-    return{by,parent,travelOf,isBig,hours,dayHours,fits,over,nights,plan,at,suggest,needDays,rainSwaps,skeleton,setTrip,closed,near,onWay,fitAlloc,reset:()=>memo.clear(),get N(){return N},get DAYS(){return DAYS},get end(){return end}};
+    return{ctx,by,parent,travelOf,isBig,hours,dayHours,fits,over,nights,plan,at,suggest,needDays,rainSwaps,skeleton,setTrip,closed,near,onWay,fitAlloc,reset:()=>memo.clear(),get N(){return N},get DAYS(){return DAYS},get end(){return end}};
   }
 
   /* Share codes: name + 2 bits per activity, with a check so typos are caught. */
@@ -239,7 +239,8 @@ const Logic=(()=>{
     const seen=new Set(),voters=(Array.isArray(o.voters)?o.voters:[]).map(v=>text(v,24)).filter(v=>v&&!seen.has(v.toLowerCase())&&seen.add(v.toLowerCase())).slice(0,12);
     const b=o.base,lat=b&&+b.lat,lng=b&&+b.lng,okb=b&&Number.isFinite(lat)&&Number.isFinite(lng)&&lat>25.98&&lat<26.95&&lng>127.6&&lng<128.35;
     const stay=StayRules.fromSetup(o.stay);
-    return{v:1,...(stay?{stay}:{}),title:text(o.title,40)||'Japan trip',start:o.start,nights:int(o.nights,1,30,13),outAirport:AIRPORTS[o.outAirport]?o.outAirport:'HND',adults:int(o.adults,1,12,2),voters:voters.length?voters:['Me'],base:okb?{label:text(b.label,30)||'Start',lat:Math.round(lat*1e4)/1e4,lng:Math.round(lng*1e4)/1e4,free:b.free===true}:null};
+    const fly=o.fly?FlightRules.clean(o.fly):null;
+    return{v:1,...(fly&&fly.home?{fly}:{}),...(stay?{stay}:{}),title:text(o.title,40)||'Japan trip',start:o.start,nights:int(o.nights,1,30,13),outAirport:AIRPORTS[o.outAirport]?o.outAirport:'HND',adults:int(o.adults,1,12,2),voters:voters.length?voters:['Me'],base:okb?{label:text(b.label,30)||'Start',lat:Math.round(lat*1e4)/1e4,lng:Math.round(lng*1e4)/1e4,free:b.free===true}:null};
   }
   const packSetup=o=>b64(new TextEncoder().encode(JSON.stringify(cleanSetup(o))));
   function readSetup(t){t=String(t||'');const m=/#setup=([\w-]+)/.exec(t);try{return cleanSetup(JSON.parse(m||!/^\s*\{/.test(t)?new TextDecoder().decode(un64(m?m[1]:t.trim())):t))}catch(e){return null}}

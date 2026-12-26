@@ -5,7 +5,7 @@
   "description": "A one-page Japan trip planner that a group can vote in, with no server.",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/logic.test.cjs && node tests/features.mjs && node tests/drive.mjs && node tests/hotels.mjs && node tests/round3.test.cjs && node tests/round3.mjs && node tests/split.test.cjs && node tests/split.mjs && node tests/flicker.mjs && node tests/inns.mjs",
+    "test": "node tests/logic.test.cjs && node tests/flights.test.cjs && node tests/days.mjs && node tests/features.mjs && node tests/drive.mjs && node tests/hotels.mjs && node tests/round3.test.cjs && node tests/round3.mjs && node tests/split.test.cjs && node tests/split.mjs && node tests/flicker.mjs && node tests/inns.mjs",
     "privacy": "node tests/privacy.mjs"
   },
   "devDependencies": {

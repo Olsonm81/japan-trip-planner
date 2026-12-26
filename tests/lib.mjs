@@ -11,3 +11,6 @@ export async function open(b,[w,h],o={}){const c=await b.newContext({viewport:{w
   if(!o.first)await c.addInitScript(()=>{localStorage.setItem('japan-planner-tour-seen',localStorage.getItem('japan-planner-tour-seen')||'1');delete Navigator.prototype.share});
   if(o.init)await c.addInitScript(o.init,o.arg);
   const p=await c.newPage();p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));p.on('console',m=>m.type()==='error'&&!/ERR_|Failed to load/.test(m.text())&&p.errors.push(m.text()));return p}
+
+// Opens the full list of ideas with nothing hidden, and unfolds the panels on the trip page.
+export const prep=async p=>{if(await p.locator('dialog[open]').count())return;await p.evaluate(()=>{const v=document.body.dataset.view;for(const k of['fly','stay','cars'])TripPlanner.tuck.add(k);App.go('discover');const f=document.querySelector('[data-f=fits]');if(f.getAttribute('aria-pressed')==='true')f.click();document.querySelector('.fmore').open=true;document.querySelector('#nmore').open=true;if(v!=='day')App.go(v)});await p.waitForTimeout(250)};

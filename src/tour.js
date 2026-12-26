@@ -8,21 +8,15 @@
 const KEY='japan-planner-tour-seen',calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const STEPS=[
-  {name:'welcome',title:'Let’s plan Japan together',text:'This short tour shows how to pick places, see what rides cost and share your choices. It takes about a minute.',kind:'shinkansen'},
-  {name:'split',view:'discover',hand:'drag',kind:'plane',title:'Share out your nights',text:'This picture is your whole trip, night by night. Drag the red sun to spend more nights in Okinawa or more on the mainland.'},
-  {name:'heart',view:'discover',hand:'tap',kind:'car',title:'Tap a heart to say yes',text:'Heart every place you like. The planner uses your hearts to suggest how many nights to spend in each part of Japan.'},
-  {name:'deck',view:'discover',hand:'swipe',kind:'localtrain',title:'Not sure? Swipe',text:'This shows one place at a time. Swipe right for love, left to skip, or up for maybe. There are buttons too.'},
-  {name:'filters',view:'discover',kind:'bus',title:'Find what you fancy',text:'Search by name, choose an area, or show only things like food, free places and good ideas for a rainy day.'},
-  {name:'map',view:'map',kind:'ferry',title:'See where everything is',text:'Each picture on the map is a place to go. Tap one to learn more. Pinch, or use plus and minus, to look closer.'},
-  {name:'ride',view:'map',hand:'tap',kind:'car',title:'Check the ride and the price',text:'Tap here to see what it costs to reach each place by train or car. Open a place to see how long it takes.'},
-  {name:'plan',view:'plan',kind:'shinkansen',title:'Your days, planned for you',text:'The places you heart are sorted into days here. Move anything you like, and check the total cost at the end.'},
-  {name:'hotels',view:'plan',hand:'tap',kind:'shinkansen',title:'Pick hotels city by city',text:'Open a city to compare areas and typical prices a night. What you choose goes into the total cost.'},
-  {name:'cars',view:'plan',hand:'tap',kind:'car',title:'Uber or a rental car?',text:'This compares both for your Okinawa days. The guide below it shows how to drive there with a US license.'},
-  {name:'votes',view:'family',kind:'localtrain',title:'Everyone gets a vote',text:'Tap your own name before you start, so your hearts count as yours. The favourites everyone shares rise to the top.'},
-  {name:'share',view:'family',hand:'tap',kind:'plane',title:'Send your votes',text:'All done? Tap here and send your picks in a text message. The person collecting them adds your votes to theirs.'},
-  {name:'costs',view:'split',kind:'car',title:'Split what you spend',text:'Add what someone paid and see who owes whom. It also suggests who should pay for each ride.'},
-  {name:'setup',kind:'bus',title:'Make it your own trip',text:'Set your dates, how many people are going and their names. You can keep a separate plan for each trip.'},
-  {name:'finish',title:'You are ready to go',text:'Start by tapping a few hearts. Nothing gets booked, so you can change your mind as often as you like.',kind:'shinkansen'}];
+  {name:'welcome',title:'Let’s plan Japan together',text:'You fill your trip one day at a time. This short tour takes less than a minute.',kind:'shinkansen'},
+  {name:'nights',view:'day',hand:'tap',kind:'plane',title:'Check your nights first',text:'This is how long you sleep in Okinawa and on the mainland. It decides what you can do on each day. Tap it to change.'},
+  {name:'days',view:'day',hand:'tap',kind:'localtrain',title:'These are your days',text:'Tap a day to work on it. The bar fills up as you add things, and a tick means the day is full.'},
+  {name:'choose',view:'day',hand:'tap',kind:'car',title:'Choose something',text:'You only see what still fits. Tap Choose, then pick the day. Repeat until the day is full.'},
+  {name:'room',view:'day',kind:'bus',title:'See how much room is left',text:'What you picked is listed here with the time left. Move something to another day, or take it out, whenever you like.'},
+  {name:'votes',view:'family',kind:'localtrain',title:'Everyone gets a vote',text:'Tap your own name, then heart what you love. Favorites come first when someone fills a day.'},
+  {name:'share',view:'family',hand:'tap',kind:'plane',title:'Send your votes',text:'All done? Tap here and send your votes in a text message. The person planning adds them to the trip.'},
+  {name:'plan',view:'plan',kind:'shinkansen',title:'The whole trip',text:'All your days, flights, hotels, cars and the total cost are here. Open only what you need.'},
+  {name:'finish',title:'You are ready to go',text:'Start with your first day. Nothing gets booked, so you can change your mind as often as you like.',kind:'shinkansen'}];
 const vis=e=>{if(!e||!e.isConnected||e.closest('dialog:not([open]),[hidden]'))return false;const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(e).visibility!=='hidden'};
 const find=n=>[...document.querySelectorAll(`[data-tour~="${n}"]`)].find(vis)||null;
 const HAND='<svg viewBox="0 0 44 52" width="44" height="52"><path d="M14 27V8a4.5 4.5 0 0 1 9 0v13l11 3q6 2 5 9l-2 9q-1.5 7-8 7h-8q-4.5 0-7.5-4L4 32q-1.5-4 2-5 3-1 5 2z" fill="#fff" stroke="#171E4B" stroke-width="2.6" stroke-linejoin="round"/><path d="M23 21v7M28.5 23v6" stroke="#171E4B" stroke-width="2" stroke-linecap="round"/></svg>';

@@ -32,7 +32,9 @@ const Rides=(()=>{
     const meter=d=>M.start+Math.max(0,Math.ceil((d*1000-M.startMeters)/M.stepMeters-1e-9))*M.step;
     const fare=(d,night)=>{const m=meter(d)*M.traffic*(night?M.night:1);return{low:r100(m*M.low),high:r100(m*M.high),mid:r100(m)}};
     const toll=x=>x<1?0:Math.round((R.toll.base+R.toll.perKm*x)/10)*10;
-    let start={p:R.towns[0].at,label:R.towns[0].name},trunk=null,memo=new Map(),between=new Map();
+    let start={p:R.towns[0].at,label:R.towns[0].name},trunk=null,memo=new Map(),between=new Map(),trees=new Map();
+    // Roads out of a point, worked out once. A leg can use the roads from either end.
+    const from=p=>{const k=p.join();if(!trees.has(k))trees.set(k,net.tree(net.snap(p)));return trees.get(k)};
     function setStart(p,label){start={p:onIsland(p)?p:R.towns[0].at,label:label||'Start'};trunk=net.tree(net.snap(start.p));memo.clear();between.clear()}
     setStart(start.p,start.label);
     const covered=id=>{const s=by.get(id);return!!s&&s.region==='Okinawa'};
@@ -42,14 +44,16 @@ const Rides=(()=>{
     function get(id){id=+id;if(!covered(id))return null;if(memo.has(id))return memo.get(id);
       const r=net.route(start.p,place(id),trunk),roadKm=Math.max(.5,Math.round(r.km*2)/2),f=boat(id),q={...fare(roadKm),id,roadKm,minutes:Math.max(3,Math.round(r.minutes)),waypoints:r.path,tollYen:toll(r.express),far:roadKm>45,ferry:f||undefined,night:fare(roadKm,true)};
       q.tier=q.mid<4000?0:q.mid<=10000?1:2;memo.set(id,q);return q}
-    const leg=(a,b)=>{const k=a+'|'+b;if(between.has(k))return between.get(k);const r=net.route(a,b),v={km:r.km,minutes:r.minutes,toll:toll(r.express)};between.set(k,v);return v};
-    // One day of rides. from and to are "home" (where you sleep) or "airport". Short hops are walked.
-    function chain(ids,from='home',to='home'){
+    const leg=(a,b)=>{const k=a+'|'+b;if(between.has(k))return between.get(k);const back=!trees.has(a.join())&&trees.has(b.join()),r=back?net.route(b,a,from(b)):net.route(a,b,from(a)),v={km:r.km,minutes:r.minutes,toll:toll(r.express),path:back?[...r.path].reverse():r.path};between.set(k,v);return v};
+    // One day of rides as a single loop. from and to are "home" (where you sleep) or "airport". Short hops are walked.
+    // asis keeps the stops in the order given. Without it the nearest stop comes next. at: the stop a leg arrives at.
+    function chain(ids,from='home',to='home',asis=false){
       const todo=ids.filter(covered).map(id=>({id,p:place(id),name:boat(id)?boat(id).port:by.get(id).name})),legs=[];
       if(!todo.length&&from===to)return null;
       const end=n=>n==='airport'?{p:AIR,name:'Naha Airport'}:{p:start.p,name:start.label};let at=end(from);
-      const go=n=>{if(km(at.p,n.p)<R.walkKm){at=n;return}const l=leg(at.p,n.p);legs.push({from:at.name,to:n.name,km:l.km,minutes:l.minutes,toll:l.toll,...fare(l.km)});at=n};
-      while(todo.length){todo.sort((a,b)=>km(at.p,a.p)-km(at.p,b.p));go(todo.shift())}
+      const go=n=>{const d=km(at.p,n.p);if(d<R.walkKm){if(asis&&d>.05)legs.push({from:at.name,to:n.name,at:n.id,walk:true,km:0,minutes:d*1.3/4.5*60,toll:0,low:0,high:0,mid:0,path:[at.p,n.p]});at=n;return}
+        const l=leg(at.p,n.p);legs.push({from:at.name,to:n.name,at:n.id,km:l.km,minutes:l.minutes,toll:l.toll,path:l.path,...fare(l.km)});at=n};
+      while(todo.length){if(!asis)todo.sort((a,b)=>km(at.p,a.p)-km(at.p,b.p));go(todo.shift())}
       go(end(to));if(!legs.length)return null;
       const sum=k=>legs.reduce((t,l)=>t+l[k],0);return{legs,low:sum('low'),high:sum('high'),mid:sum('mid'),toll:sum('toll'),km:sum('km'),minutes:sum('minutes')};
     }

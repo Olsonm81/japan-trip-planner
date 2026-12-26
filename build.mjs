@@ -39,7 +39,7 @@ for(const s of stops)for(const k of ['name','blurb','about','how','tip','mayNote
 const photos={},thumbs={},raw={},dir=R('photos');
 const have=fs.existsSync(dir)?stops.map(s=>[s.id,['jpg','jpeg','png','webp'].map(x=>path.join(dir,s.id+'.'+x)).find(f=>fs.existsSync(f))]).filter(x=>x[1]):[];
 // Tall photos where the automatic crop cuts off the subject.
-const CROP={14:'north',133:'centre',182:'centre',113:'centre'};
+const CROP={34:'south',14:'north',133:'centre',182:'centre',113:'centre'};
 const cache=R('.cache');fs.mkdirSync(cache,{recursive:true});
 const BUDGET=6.2e6;
 for(const [w,q] of [[560,74],[560,66],[540,58],[520,50],[480,44]]){
@@ -78,8 +78,9 @@ if(trains&&trains.access){for(const id of Object.keys(trains.access))if(!byId.ha
   const miss=stops.filter(s=>s.region!=='Okinawa'&&!trains.access[s.id]).map(s=>s.id);if(miss.length)console.warn('WARNING no train data for',miss.join())}
 const drive=JSON.parse(read(R('src/drive.json')));
 const hotels=json('hotels.json',{areas:[],notes:[],sources:{}});
+const flights=json('flights.json',{groups:{},airports:{},domestic:{},sources:[],busy:1});
 const inns=json('mainland_hotels.json',{regions:{},notes:[],sources:{}});
-const data={drive,hotels,inns,rides,roads,trains,taxi,sprites,scenes,landmarks,stops,regions:json('regions.json',{}),videos,credits,thumbs,photos,geo:JSON.parse(read(R('src/japan.json'))),leafletLicence:read(path.join(LEAF,'leaflet-license.txt'))};
+const data={flights,drive,hotels,inns,rides,roads,trains,taxi,sprites,scenes,landmarks,stops,regions:json('regions.json',{}),videos,credits,thumbs,photos,geo:JSON.parse(read(R('src/japan.json'))),leafletLicence:read(path.join(LEAF,'leaflet-license.txt'))};
 // fonts
 const F=mod;
 const b64=b=>b.toString('base64');
@@ -95,7 +96,7 @@ const leafCss=read(path.join(LEAF,'leaflet.css')).replace(/url\((?!["']?data:)[^
 const opt=f=>fs.existsSync(R('src',f))?'\n'+read(R('src',f)):(console.warn('note: no src/'+f+' yet'),'');
 const parts={FONTS:fonts,LEAFLET_CSS:leafCss,CSS:read(R('src/style.css'))+opt('motion.css'),DATA:'%%DATA%%',
   LEAFLET_JS:js(read(path.join(LEAF,'leaflet.js')).replace(/\/\/# sourceMappingURL.*$/m,'')),
-  JS:js(['stay.js','logic.js','rides.js','trains.js','drive.js','split.js','art.js','motion.js','tour.js','app.js'].map(opt).join('\n'))};
+  JS:js(['flights.js','stay.js','logic.js','rides.js','trains.js','drive.js','split.js','art.js','motion.js','tour.js','app.js'].map(opt).join('\n'))};
 const html=read(R('src/template.html')).replace(/\/\*%%(\w+)%%\*\//g,(m,k)=>{if(!(k in parts))throw Error('unknown slot '+k);return parts[k]});
 fs.mkdirSync(R('docs'),{recursive:true});
 // Two copies of the same page: one offline file with everything inside, and a light one for hosting with its photos beside it.

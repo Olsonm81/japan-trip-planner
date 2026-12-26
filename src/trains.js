@@ -25,6 +25,8 @@ const Trains=(()=>{
     const guess=(a,b)=>{const d=km(CENTRE[a],CENTRE[b]);return Math.round(d>150?25+d*1.2/210*60:20+d*1.2/75*60)};
     const hop=(a,b)=>{const p=path(hub[a],hub[b]);return p||{legs:[],minutes:guess(a,b),fare:null,est:true}};
     const fly=(a,b)=>path(hub[a],hub[b],{fly:1});
+    // Between Okinawa and a mainland base through one airport. The flight itself is on the plane ticket, so only the ground part has a price.
+    function flyBy(a,b,port){const oki=a==='Okinawa',air=airport(port),f=oki?path(hub.Okinawa,air,{fly:1}):path(air,hub.Okinawa,{fly:1}),g=oki?path(air,hub[b]):path(hub[a],air);if(!f||!g)return null;const F=f.legs.map(l=>({...l,fare:0})),legs=oki?[...F,...g.legs]:[...g.legs,...F];return{legs,minutes:f.minutes+g.minutes+(g.legs.length?30:0),fare:g.fare,est:true,unknown:g.unknown,ticket:true}}
     // Fuji has two sides. Sleep on the side where the picks are.
     function setHub(r,k){if(!st[k]||hub[r]===k)return false;hub[r]=k;ways.clear();return true}
     const ways=new Map();
@@ -50,18 +52,35 @@ const Trains=(()=>{
       const h=st[a.fromHub]?a.fromHub:hub[s.region],p=st[a.station]&&h&&h!==a.station?path(h,a.station):null;
       const track=p&&p.legs.length?p.legs.flatMap(line):[at(h),at(a.station)].filter(Boolean),end=[s.lat,s.lng];if(!track.length||km(track[track.length-1],end)>.05)track.push(end);
       return{id:+id,minutes:Math.round(a.minutes),fare:Math.round(a.fare||0),mode:a.mode||'train',last:a.last||'',from:name(h),to:st[a.station]?name(a.station):s.name,est:a.est!==false,taxi:taxiOf(+id),path:track.filter((q,i,r)=>!i||km(q,r[i-1])>.02)}}
-    // Areas that share a name with the town or the mountain say little, so use the place itself.
-    const label=(s,from)=>{const a=s.area.toLowerCase();return a==='mt. fuji'||[from,s.region].some(n=>a.includes(String(n).toLowerCase()))?s.name:s.area};
-    // Local travel for one mainland day: there and back to the farthest area, one more hop for each other area.
-    function day(d){
-      const legs=[],areas=new Map();let taxi=0;const pass=new Set(d.ids.filter(id=>access[id]&&access[id].pass).map(id=>access[id].fromHub));
-      for(const id of d.ids){const s=by.get(id),g=get(id);if(!s||!g)continue;if(g.taxi&&g.taxi.only)taxi+=2*g.taxi.fare;const w=there(id,d)||{minutes:2*g.minutes,fare:2*g.fare,from:access[id].fromHub},own=2*g.fare,cut=pass.has(access[id].fromHub)&&!access[id].pass?Math.min(w.fare,own):0,v={s,g,w:{...w,fare:w.fare-cut},step:cut?0:g.fare},o=areas.get(s.area);if(!o||v.w.fare>o.w.fare)areas.set(s.area,v)}
-      let fare=0,minutes=0;
-      [...areas.values()].sort((a,b)=>b.w.fare-a.w.fare||b.w.minutes-a.w.minutes).forEach(({s,g,w,step},i)=>{const f=i?step:w.fare,m=i?g.minutes:w.minutes;if(!f&&g.mode==='walk'&&m<60)return;fare+=f;minutes+=m;
-        legs.push({text:i?`On to ${label(s,g.from)}`:w.way?`Stop at ${label(s,'')} on the way`:`${name(w.from)} to ${label(s,name(w.from))} and back`,fare:f,minutes:m,kind:g.mode})});
-      return legs.length||taxi?{legs,fare,minutes,taxi}:null}
+    // From one stop to the next: on foot, through the stations, or a taxi where trains are slow.
+    function between(a,b){
+      const A=by.get(a),B=by.get(b),x=access[a],y=access[b],d=km([A.lat,A.lng],[B.lat,B.lng]),line2=[[A.lat,A.lng],[B.lat,B.lng]];if(d<1.2)return{minutes:Math.max(2,d*1.3/4.5*60),fare:0,kind:'walk',path:line2};
+      const h=k=>st[k.fromHub]?k.fromHub:null,opts=[],hx=h(x)||hub[A.region],hy=h(y)||hub[B.region],mid=path(hx,hy);
+      const viaA=one(hx,a),viaB=one(hy,b),cap=viaA&&viaB&&mid?{minutes:viaA.minutes+mid.minutes+viaB.minutes,fare:viaA.fare+mid.fare+viaB.fare,kind:y.mode==='bus'?'bus':'train',path:line2}:null;if(cap)opts.push(cap);
+      const last=k=>{const p=path(h(k),k.station);return p?{m:Math.max(2,k.minutes-p.minutes),f:Math.max(0,(k.fare||0)-p.fare)}:null};
+      if(st[x.station]&&st[y.station]){const p=path(x.station,y.station),u=last(x),v=last(y);if(p&&u&&v)opts.push({minutes:p.minutes+u.m+v.m,fare:p.fare+u.f+v.f,kind:y.mode==='bus'?'bus':'train',path:line2})}
+      // Inside a big city there is nearly always a more direct line than back through the main station.
+      if(d<25&&['Tokyo','Osaka','Kyoto','Hiroshima'].includes(A.region)&&A.region===B.region&&!(taxiOf(b)||{}).only&&!(taxiOf(a)||{}).only)opts.push({minutes:14+d*1.3/28*60,fare:d<4?200:d<9?260:200+16*d,kind:'train',path:line2,est:true});
+      opts.sort((m,n)=>m.minutes-n.minutes||m.fare-n.fare);let best=opts[0];if(!best)return{minutes:20+d*2,fare:null,kind:'train',path:line2};
+      const t=X&&X[TAXI[B.region]],car=5+d*1.35/28*60;if(t&&d<12&&best.minutes>car*2.2)return{minutes:car,fare:0,taxi:cityTaxi(t,d*1.35),kind:'taxi',path:line2};
+      return{...best,fare:Math.round(best.fare/10)*10}}
+    const lineTo=(x,id)=>{const g=get(id),h=st[access[id].fromHub]?access[id].fromHub:hub[by.get(id).region],p=x===h?null:path(x,h),q=[...(p?p.legs.flatMap(line):[]),...g.path];return q.filter((v,i)=>!i||km(v,q[i-1])>.02)};
+    // One mainland day as a single loop: from where you woke up, stop by stop, to where you sleep.
+    // start and end are stations. The trip straight from start to end is priced elsewhere, so fare and minutes only hold what the stops add.
+    function day(d,o={}){
+      const a=o.start||hub[d.type==='train'?d.from:d.base],z=o.end||hub[d.base],ids=d.ids.filter(id=>access[id]&&by.get(id).region!=='Okinawa');if(!ids.length||!a||!z)return null;
+      const legs=[],pass=new Set(ids.filter(id=>access[id].pass).map(id=>access[id].fromHub)),inPass=id=>pass.has(access[id].fromHub),own=id=>inPass(id)?access[id].fare||0:0;
+      const add=(from,to,at,v,ends)=>{let taxi=v.taxi||0;for(const id of ends){const t=taxiOf(id);if(t&&t.only&&v.kind!=='walk'&&v.kind!=='taxi')taxi+=t.fare}legs.push({from,to,at,text:`${from} to ${to}`,fare:v.fare,minutes:v.minutes,kind:v.kind,taxi,path:v.path})};
+      const nm=id=>by.get(id).name,near=(x,id)=>access[id].mode!=='walk'?access[id].mode||'train':x===access[id].fromHub?'walk':'train';
+      const edge=(x,id)=>{const v=one(x,id)||{minutes:get(id).minutes,fare:get(id).fare};return{minutes:v.minutes,fare:Math.max(0,v.fare-own(id)),kind:near(x,id),path:lineTo(x,id)}};
+      add(name(a),nm(ids[0]),ids[0],edge(a,ids[0]),[ids[0]]);
+      for(let i=1;i<ids.length;i++){const v=between(ids[i-1],ids[i]);add(nm(ids[i-1]),nm(ids[i]),ids[i],inPass(ids[i-1])&&inPass(ids[i])&&!v.taxi?{...v,fare:0}:v,[ids[i-1],ids[i]])}
+      const l=ids[ids.length-1],e=edge(z,l);add(nm(l),name(z),null,{...e,path:[...e.path].reverse()},[l]);
+      for(const h of pass)legs.push({from:'',to:'',at:null,text:`Day pass around ${name(h)}`,fare:2*Math.max(...ids.filter(id=>access[id].pass&&access[id].fromHub===h).map(id=>access[id].fare||0)),minutes:0,kind:'pass',taxi:0});
+      const sum=k=>legs.reduce((t,l)=>t+(l[k]||0),0),direct=a===z?null:path(a,z);
+      return{legs,direct:!!direct,fare:Math.max(0,sum('fare')-(direct?direct.fare:0)),minutes:Math.max(0,sum('minutes')-(direct?direct.minutes:0)),taxi:sum('taxi'),start:a,end:z}}
     const hours=id=>{const a=access[id];return a?Math.round(a.minutes*2/60*10)/10:null};
-    return{on:!!T,hub:r=>hub[r],hubName:r=>name(hub[r]),at,name,hop,fly,path,line,toAirport,fromAirport,setHub,there,trip,get,day,hours,centre:r=>at(hub[r])||CENTRE[r],sources:T&&T.sources||[],taxi:X||{}};
+    return{flyBy,airport,between,on:!!T,hub:r=>hub[r],hubName:r=>name(hub[r]),at,name,hop,fly,path,line,toAirport,fromAirport,setHub,there,trip,get,day,hours,centre:r=>at(hub[r])||CENTRE[r],sources:T&&T.sources||[],taxi:X||{}};
   }
   return{create,CENTRE};
 })();
