@@ -234,16 +234,19 @@ const Logic=(()=>{
 
   /* Trip setup carried in a link or a small file. */
   const text=(v,n)=>[...String(v??'').replace(/[\u0000-\u001f<>]/g,'').trim()].slice(0,n).join('');
+  // How many take the long flights and how many are in Okinawa. null means everyone.
+  function cleanPart(o){o=o&&typeof o==='object'?o:{};const n=(v,b)=>{v=Math.round(+v);return v>=1&&v<=b?v:null};return{fly:n(o.fly,11),oki:n(o.oki,11),rooms:n(o.rooms,6)}}
   function cleanSetup(o){
     if(!o||typeof o!=='object'||o.v!==1||!parseDay(o.start))return null;const int=(v,a,b,d)=>{v=Math.round(+v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
     const seen=new Set(),voters=(Array.isArray(o.voters)?o.voters:[]).map(v=>text(v,24)).filter(v=>v&&!seen.has(v.toLowerCase())&&seen.add(v.toLowerCase())).slice(0,12);
     const b=o.base,lat=b&&+b.lat,lng=b&&+b.lng,okb=b&&Number.isFinite(lat)&&Number.isFinite(lng)&&lat>25.98&&lat<26.95&&lng>127.6&&lng<128.35;
     const stay=StayRules.fromSetup(o.stay);
     const fly=o.fly?FlightRules.clean(o.fly):null;
-    return{v:1,...(fly&&fly.home?{fly}:{}),...(stay?{stay}:{}),title:text(o.title,40)||'Japan trip',start:o.start,nights:int(o.nights,1,30,13),outAirport:AIRPORTS[o.outAirport]?o.outAirport:'HND',adults:int(o.adults,1,12,2),voters:voters.length?voters:['Me'],base:okb?{label:text(b.label,30)||'Start',lat:Math.round(lat*1e4)/1e4,lng:Math.round(lng*1e4)/1e4,free:b.free===true}:null};
+    const part=cleanPart(o.part);
+    return{v:1,...(fly&&fly.home?{fly}:{}),...(part.fly||part.oki?{part}:{}),...(stay?{stay}:{}),title:text(o.title,40)||'Japan trip',start:o.start,nights:int(o.nights,1,30,13),outAirport:AIRPORTS[o.outAirport]?o.outAirport:'HND',adults:int(o.adults,1,12,2),voters:voters.length?voters:['Me'],base:okb?{label:text(b.label,30)||'Start',lat:Math.round(lat*1e4)/1e4,lng:Math.round(lng*1e4)/1e4,free:b.free===true}:null};
   }
   const packSetup=o=>b64(new TextEncoder().encode(JSON.stringify(cleanSetup(o))));
   function readSetup(t){t=String(t||'');const m=/#setup=([\w-]+)/.exec(t);try{return cleanSetup(JSON.parse(m||!/^\s*\{/.test(t)?new TextDecoder().decode(un64(m?m[1]:t.trim())):t))}catch(e){return null}}
-  return{FULL,MAIN,REGIONS,NEAR,AIRPORTS,isMain,dist,isAirport,parseDay,iso,create,encode,decode,cleanSetup,packSetup,readSetup};
+  return{FULL,MAIN,REGIONS,NEAR,AIRPORTS,isMain,dist,isAirport,parseDay,iso,create,encode,decode,cleanPart,cleanSetup,packSetup,readSetup};
 })();
 if(typeof module!=='undefined')module.exports=Logic;
